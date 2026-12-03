@@ -2,7 +2,7 @@
   "name": "Noor Safra Flowers",
   "short_name": "Noor Safra",
   "description": "Noor Safra Flowers ERP & CRM",
-  "start_url": "./noor_safra_erp_crm.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
