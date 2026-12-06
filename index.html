@@ -4001,14 +4001,11 @@ g('invWa').onclick=async()=>{if(!CUR)return;const {s,c,blob,name}=CUR,text=waTex
    if(w)w.location.href=wa;else location.href=wa;
    return}
   catch(e){console.error(e);if(w)w.close();toast('Link upload failed')}}
- /* 'chat' mode: customer's chat opens directly, PDF is saved to attach by hand */
- if(WA_MODE==='chat'&&ph){
-  saveBlob(blob,name);toast('PDF saved - in the chat tap the clip icon and attach it');
-  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(text),'_blank');return}
- /* default 'share': PDF attached, you pick the customer inside WhatsApp (phone + laptop) */
- if(canFile){try{await navigator.share({files:[file],title:name,text});return}catch(e){if(e&&e.name==='AbortError')return}}
- saveBlob(blob,name);toast('PDF saved - pick the customer in WhatsApp, then attach the PDF with the clip icon');
- window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')};
+ /* PDF only (no bill text). Phone: PDF attaches directly via share sheet. Laptop: PDF is saved + customer's chat opens, attach it with the clip icon / drag-drop */
+ const cap='Invoice '+invNo(s)+' - Noor Safra Flowers';
+ if(canFile&&WA_MODE!=='chat'){try{await navigator.share({files:[file],title:name,text:cap});return}catch(e){if(e&&e.name==='AbortError')return}}
+ saveBlob(blob,name);toast('PDF saved - in WhatsApp press the clip icon and attach it (or drag it into the chat)');
+ setTimeout(()=>window.open(ph?'https://wa.me/'+ph:'https://web.whatsapp.com/','_blank'),400)};
 g('invClose').onclick=closeSheet;
 g('invOv').addEventListener('click',e=>{if(e.target===g('invOv'))closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&g('invOv').classList.contains('on'))closeSheet()});
