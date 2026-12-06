@@ -366,7 +366,7 @@ body.railopen .nav button.active{background:linear-gradient(145deg,var(--coral1)
 /* Sidebar rail fits any screen height: items/brand shrink instead of overflowing
    (overflow was making the notch + pink ball sit on the wrong button) */
 @media(min-width:861px){
-:root{--bh:clamp(26px,calc((100vh - 230px)/11),46px);--bb:clamp(48px,10vh,72px)}
+:root{--bh:clamp(26px,calc((100vh - 230px)/12),46px);--bb:clamp(48px,10vh,72px)}
 .brand{height:var(--bb)!important;width:var(--bb)!important;align-self:center}
 body.railopen .brand{width:100%!important}
 .rail{padding-top:clamp(8px,2vh,16px)!important;padding-bottom:clamp(8px,2vh,16px)!important;gap:clamp(2px,.9vh,8px)!important}
@@ -460,6 +460,151 @@ body:not(.railopen) .nav button:not(.active):hover::after{opacity:1!important;tr
 .pb .ty b{display:block;font-size:16px;margin-bottom:4px}
 .pb .ty span{display:block;font-size:12px;color:#6b4a5e}
 .pb .ty small{display:block;margin-top:8px;color:#999}
+</style>
+<style id="fixPack">
+@media(max-width:700px){
+.dx-stat b{font-size:clamp(16px,5vw,24px);word-break:normal;white-space:nowrap}
+.topbar .page-title{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}
+#page-billing .welcome h1,#page-income .welcome h1{display:none}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap">
+<style id="nsaCss">
+/* ===== language pill ===== */
+.lang-pill{position:relative;display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;border:0;background:var(--panel,#fff);box-shadow:var(--soft,0 6px 18px rgba(0,0,0,.08));cursor:pointer;font:700 12px/1 Poppins,'Noto Sans Tamil','Nirmala UI',Latha,sans-serif;color:var(--muted,#888);flex:none}
+.lang-pill span{position:relative;z-index:1;min-width:38px;height:32px;display:flex;align-items:center;justify-content:center;padding:0 10px;border-radius:999px;transition:color .25s}
+.lang-pill i{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:32px;border-radius:999px;background:linear-gradient(135deg,#ff7a7a,#e8087a);box-shadow:0 6px 14px rgba(232,8,122,.35);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.lang-pill[data-l=ta] i{transform:translateX(100%)}
+.lang-pill[data-l=en] .l-en,.lang-pill[data-l=ta] .l-ta{color:#fff}
+.lang-pill .m{display:none}
+@media(max-width:700px){.lang-pill{width:42px;height:42px;padding:0;justify-content:center;background:linear-gradient(135deg,#ff7a7a,#e8087a);box-shadow:0 6px 14px rgba(232,8,122,.35)}.lang-pill span,.lang-pill i{display:none}.lang-pill .m{display:block;color:#fff;font-size:13px;font-weight:800}}
+/* Tamil typography */
+body.ta,body.ta button,body.ta input,body.ta select,body.ta textarea{font-family:Poppins,Inter,'Noto Sans Tamil','Nirmala UI','Latha','Tamil Sangam MN','Segoe UI',sans-serif}
+body.ta .nav button,body.ta .btn,body.ta button{line-height:1.45}
+body.ta label,body.ta th,body.ta h1,body.ta h2,body.ta h3{line-height:1.4}
+.nsa,.nsa *{font-family:Poppins,'Noto Sans Tamil','Nirmala UI','Latha','Tamil Sangam MN','Segoe UI',sans-serif}
+/* ===== PA page ===== */
+#page-pa{padding:0}
+.nsa{--p1:#ff7a7a;--p2:#e8087a;--bub:var(--panel,#fff);--tx:var(--ink,#1d1b2f);--mu:var(--muted,#8b8a96);--ln:var(--line,#eeeeec);max-width:1020px;margin:0 auto;display:flex;flex-direction:column;gap:14px;height:calc(100vh - 150px);min-height:480px}
+.nsa-head{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:26px;background:var(--panel,#fff);box-shadow:var(--soft,0 10px 30px rgba(29,27,47,.06));position:relative;overflow:hidden;flex:none}
+.nsa-head:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,122,122,.14),rgba(232,8,122,.08) 45%,transparent 70%);pointer-events:none}
+.nsa-av{position:relative;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 10px 22px rgba(232,8,122,.35);animation:nsaFloat 3.4s ease-in-out infinite;flex:none}
+.nsa-av svg{width:32px;height:32px}
+.nsa-av:after{content:"";position:absolute;inset:-6px;border-radius:22px;border:2px solid rgba(232,8,122,.35);animation:nsaRing 2.6s ease-out infinite}
+.nsa-on{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#10c28a;border:3px solid var(--panel,#fff)}
+.nsa-ht{flex:1;min-width:0;position:relative}
+.nsa-ht h2{margin:0;font-size:19px;font-weight:800;color:var(--tx);letter-spacing:-.2px}
+.nsa-ht p{margin:3px 0 0;font-size:12.5px;color:var(--mu);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nsa-ht .dot{width:8px;height:8px;border-radius:50%;background:#10c28a;box-shadow:0 0 0 0 rgba(16,194,138,.6);animation:nsaPing 1.8s infinite;flex:none}
+.nsa-ht p.typing{color:var(--p2);font-weight:600}.nsa-ht p.typing .dot{background:var(--p2);box-shadow:0 0 0 0 rgba(232,8,122,.6)}
+.nsa-ell b{display:inline-block;animation:nsaEll 1.2s infinite}.nsa-ell b:nth-child(2){animation-delay:.18s}.nsa-ell b:nth-child(3){animation-delay:.36s}
+.nsa-ic{width:42px;height:42px;border-radius:14px;border:0;background:var(--bg,#f3f3f1);color:var(--mu);display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none;position:relative}
+.nsa-ic:hover{color:var(--p2);transform:translateY(-1px) rotate(-12deg)}.nsa-ic svg{width:20px;height:20px}
+.nsa-ic.mic.on{color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2));animation:nsaPulse 1s infinite}
+.nsa-box{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:28px;background:var(--panel,#fff);box-shadow:var(--soft,0 10px 30px rgba(29,27,47,.06));overflow:hidden;position:relative}
+.nsa-chat{flex:1;overflow-y:auto;padding:22px 20px 10px;display:flex;flex-direction:column;gap:12px;scroll-behavior:auto;position:relative;background:radial-gradient(900px 300px at 100% 0,rgba(232,8,122,.05),transparent 60%),radial-gradient(700px 260px at 0 100%,rgba(139,92,214,.06),transparent 60%)}
+.nsa-msg{display:flex;gap:10px;align-items:flex-end;max-width:100%;animation:nsaIn .5s cubic-bezier(.2,.9,.3,1.25) both}
+.nsa-msg.me{justify-content:flex-end}
+.nsa-mav{width:32px;height:32px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2));box-shadow:0 6px 14px rgba(232,8,122,.3)}
+.nsa-mav svg{width:20px;height:20px}.nsa-mav.ghost{background:none;box-shadow:none}
+.nsa-bubble{position:relative;max-width:min(78%,640px);padding:12px 16px 8px;border-radius:20px;font-size:14.5px;line-height:1.75;color:var(--tx);word-break:break-word}
+.nsa-bubble.bot{background:var(--bg,#f3f3f1);border-bottom-left-radius:6px}
+.nsa-bubble.me{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 22px rgba(232,8,122,.28)}
+.nsa-bubble b{font-weight:700;color:var(--p2)}
+.nsa-bubble.me b{color:#fff}
+.nsa-bubble.bot{cursor:default}
+.nsa-meta{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:2px;font-size:10.5px;opacity:.6}.nsa-meta em{font-style:normal}
+.nsa-tk svg{width:15px;height:10px;display:block}.nsa-tk .t2{opacity:0}.nsa-tk.sent .t2{opacity:.6}.nsa-tk.seen .t2{opacity:1}.nsa-tk.seen{color:#fff;filter:drop-shadow(0 0 4px #fff)}
+.nsa-caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;background:var(--p2);vertical-align:-.2em;animation:nsaBlink .7s steps(2) infinite}
+.nsa-typing{display:flex;gap:5px;align-items:center;padding:16px 18px}
+.nsa-typing i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2));animation:nsaDot 1.15s infinite ease-in-out}
+.nsa-typing i:nth-child(2){animation-delay:.16s}.nsa-typing i:nth-child(3){animation-delay:.32s}
+.nsa-bubble.done{animation:nsaGlow 1s ease-out,nsaPop .55s cubic-bezier(.2,1.6,.4,1)}
+.nsa-bubble.done:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.65) 48%,transparent 66%);transform:translateX(-120%);animation:nsaShine 1.1s .1s ease-out forwards;pointer-events:none;mix-blend-mode:soft-light}
+.nsa-fx{position:absolute;pointer-events:none;z-index:5}
+.nsa-fx span{position:absolute;width:var(--s);height:var(--s);background:var(--c);opacity:0;animation:nsaSpark 1.1s cubic-bezier(.15,.8,.3,1) forwards}
+.nsa-fx .ci{border-radius:50%}.nsa-fx .sq{border-radius:2px}.nsa-fx .st{clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)}
+.nsa-blk{align-items:flex-start}
+.nsa-bw{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1;max-width:760px}
+.nsa-card{background:var(--panel,#fff);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;box-shadow:0 8px 22px rgba(29,27,47,.05);animation:nsaRise .6s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0ms)}
+.nsa-card h4{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--mu);letter-spacing:.2px}
+.nsa-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:10px;background:transparent;border:0;box-shadow:none}
+.nsa-tile{padding:12px 14px;border-radius:18px;background:var(--panel,#fff);border:1px solid var(--ln);position:relative;overflow:hidden;animation:nsaRise .6s cubic-bezier(.2,.9,.3,1.2) both}
+.nsa-tile:nth-child(2){animation-delay:.08s}.nsa-tile:nth-child(3){animation-delay:.16s}.nsa-tile:nth-child(4){animation-delay:.24s}
+.nsa-tile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc,#e8087a)}
+.nsa-tile.c1{--tc:#e8087a}.nsa-tile.c2{--tc:#10c28a}.nsa-tile.c3{--tc:#f0852d}.nsa-tile.c4{--tc:#8b5cd6}
+.nsa-tile small{display:block;font-size:11.5px;color:var(--mu);margin-bottom:4px}
+.nsa-tile b{font-size:19px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nsa-bars{display:flex;gap:10px;align-items:flex-end;height:150px;padding-top:8px}
+.nsa-bcol{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;animation:nsaRise .5s both;animation-delay:calc(var(--i)*70ms)}
+.nsa-bpair{flex:1;width:100%;display:flex;gap:3px;align-items:flex-end;justify-content:center}
+.nsa-bpair i,.nsa-legend i{display:block;width:42%;max-width:20px;height:0;border-radius:7px 7px 3px 3px;transition:height 1s cubic-bezier(.2,.9,.3,1.1) .15s}
+.b1{background:linear-gradient(180deg,#ff7a7a,#e8087a)}.b2{background:linear-gradient(180deg,#5de0b0,#10a875)}
+.nsa-bcol span{font-size:11px;color:var(--mu);margin-top:5px}.nsa-bcol em{font-style:normal;font-size:10px;color:var(--tx);font-weight:600}
+.nsa-legend{display:flex;gap:16px;margin-top:8px;font-size:11.5px;color:var(--mu)}.nsa-legend span{display:flex;align-items:center;gap:6px}.nsa-legend i{width:10px;height:10px!important;border-radius:3px;transition:none}
+.nsa-rank{margin:9px 0;animation:nsaRise .45s both;animation-delay:calc(var(--i)*80ms)}
+.nsa-rk{display:flex;align-items:center;gap:9px;font-size:13px}.nsa-rk b{flex:1;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nsa-rk em{font-style:normal;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums}.nsa-rk u{text-decoration:none;color:var(--mu);font-weight:500;font-size:11.5px}
+.nsa-no{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2))}
+.nsa-track{height:7px;border-radius:99px;background:var(--bg,#eee);margin-top:6px;overflow:hidden}.nsa-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff7a7a,#e8087a);transition:width 1.1s cubic-bezier(.2,.9,.3,1.05) .2s}
+.nsa-dues{display:flex;flex-direction:column;gap:2px}
+.nsa-due{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"n t a" "n x x";gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--ln);animation:nsaRise .45s both;animation-delay:calc(var(--i)*60ms)}
+.nsa-due:last-child{border-bottom:0}
+.nsa-dn{grid-area:n;min-width:0}.nsa-dn b{display:block;font-size:14px;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nsa-dn small{color:var(--mu);font-size:11.5px}
+.nsa-due>strong{grid-area:a;font-size:15px;color:#d94848;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.nsa-due .nsa-tag{grid-area:t}.nsa-due .nsa-acts{grid-area:x;justify-self:end}
+.nsa-tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}.t-g{background:#d9f5ea;color:#0c8a5f}.t-a{background:#fdebc9;color:#a96800}.t-r{background:#fde0e0;color:#c23232}.t-o{background:#e8e2f8;color:#6b44c4}
+body.dark .t-g{background:#1f4538;color:#6ee7b7}body.dark .t-a{background:#4a3b25;color:#fcd38b}body.dark .t-r{background:#53303a;color:#ffa3a3}body.dark .t-o{background:#3a3256;color:#cdb8ff}
+.nsa-acts{display:flex;gap:6px;flex-wrap:wrap}.nsa-acts button,.nsa-acts a{border:0;border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--bg,#eee);color:var(--tx);transition:.18s}
+.nsa-acts button[data-act=wa]{background:#25d366;color:#fff}.nsa-acts button:hover,.nsa-acts a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.14)}
+.nsa-big{margin-top:12px}.nsa-big button,.nsa-big a{padding:9px 16px;font-size:12.5px}
+.nsa-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px solid var(--ln);font-size:13px;color:var(--mu)}.nsa-total strong{font-size:18px;color:#d94848;font-variant-numeric:tabular-nums}
+.nsa-more{font-size:12px;color:var(--mu);margin:8px 0 0}
+.nsa-age{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nsa-age>div{padding:12px;border-radius:16px;text-align:center}.nsa-age small{display:block;font-size:11px;font-weight:700}.nsa-age b{display:block;font-size:16px;margin:4px 0 2px;font-variant-numeric:tabular-nums}.nsa-age em{font-style:normal;font-size:11px;opacity:.75}
+.nsa-age .g{background:#d9f5ea;color:#0c8a5f}.nsa-age .a{background:#fdebc9;color:#a96800}.nsa-age .r{background:#fde0e0;color:#c23232}
+body.dark .nsa-age .g{background:#1f4538;color:#6ee7b7}body.dark .nsa-age .a{background:#4a3b25;color:#fcd38b}body.dark .nsa-age .r{background:#53303a;color:#ffa3a3}
+.nsa-pl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.nsa-pl>div{padding:10px;border-radius:14px;background:var(--bg,#f3f3f1);text-align:center}.nsa-pl small{display:block;font-size:11px;color:var(--mu)}.nsa-pl b{font-size:14px;font-variant-numeric:tabular-nums}.nsa-pl .pos{background:#d9f5ea;color:#0c8a5f}.nsa-pl .neg{background:#fde0e0;color:#c23232}.nsa-pl .pos small,.nsa-pl .neg small{color:inherit}
+.nsa-note{margin:10px 0 0;font-size:11.5px;color:var(--mu)}
+.nsa-adv p{margin:7px 0;padding:10px 12px 10px 14px;border-left:3px solid var(--p2);border-radius:0 12px 12px 0;background:var(--bg,#f3f3f1);font-size:13.5px;line-height:1.7;color:var(--tx);animation:nsaRise .5s both;animation-delay:calc(var(--i)*110ms + 150ms)}.nsa-adv b{color:var(--p2)}
+.nsa-tb{width:100%;border-collapse:collapse;font-size:12.5px}.nsa-tb th{text-align:left;color:var(--mu);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--ln)}.nsa-tb td{padding:7px 6px;border-bottom:1px dashed var(--ln);color:var(--tx)}.nsa-tb .r{text-align:right;font-variant-numeric:tabular-nums}.nsa-tb td.g{color:#0c8a5f;font-weight:700}
+.nsa-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px;overflow-y:auto;flex:none;scrollbar-width:thin;max-height:0;opacity:0;transition:max-height .4s,opacity .4s,padding .4s}
+.nsa-chips.on{max-height:200px;opacity:1;padding:12px 14px 14px;border-top:1px solid var(--ln)}
+.nsa-chip{flex:none;border:1.5px solid rgba(232,8,122,.25);background:var(--panel,#fff);color:var(--p2);border-radius:99px;padding:8px 15px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.2s;animation:nsaChip .45s both}
+.nsa-chip:nth-child(2){animation-delay:.06s}.nsa-chip:nth-child(3){animation-delay:.12s}.nsa-chip:nth-child(4){animation-delay:.18s}.nsa-chip:nth-child(5){animation-delay:.24s}.nsa-chip:nth-child(n+6){animation-delay:.3s}
+.nsa-chip:hover{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;transform:translateY(-2px);box-shadow:0 8px 16px rgba(232,8,122,.3)}
+.nsa-input{display:flex;align-items:center;gap:10px;padding:12px 14px 14px;flex:none}
+.nsa-input input{flex:1;min-width:0;height:48px;border:1.5px solid var(--ln);border-radius:16px;padding:0 16px;font-size:14px;background:var(--bg,#f3f3f1);color:var(--tx);outline:0;transition:.2s}
+.nsa-input input:focus{border-color:var(--p2);box-shadow:0 0 0 4px rgba(232,8,122,.12);background:var(--panel,#fff)}
+.nsa-send{width:48px;height:48px;border:0;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2));display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 20px rgba(232,8,122,.35);transition:.2s;flex:none}
+.nsa-send svg{width:21px;height:21px;transition:transform .3s}.nsa-send:hover svg{transform:translate(2px,-2px) rotate(8deg)}.nsa-send:active{transform:scale(.92)}
+.nsa-send.wait{opacity:.6}
+@keyframes nsaIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes nsaRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes nsaChip{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes nsaDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+@keyframes nsaBlink{50%{opacity:0}}
+@keyframes nsaEll{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+@keyframes nsaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes nsaRing{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@keyframes nsaPing{0%{box-shadow:0 0 0 0 rgba(16,194,138,.55)}100%{box-shadow:0 0 0 9px rgba(16,194,138,0)}}
+@keyframes nsaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes nsaGlow{0%{box-shadow:0 0 0 0 rgba(232,8,122,.55)}100%{box-shadow:0 0 0 20px rgba(232,8,122,0)}}
+@keyframes nsaPop{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes nsaShine{to{transform:translateX(120%)}}
+@keyframes nsaSpark{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.4)}20%{opacity:1;transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.3)) rotate(calc(var(--r)*.3)) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 40px)) rotate(var(--r)) scale(.6)}}
+@media(max-width:860px){
+ .nsa{height:calc(100vh - 210px);min-height:420px;gap:10px}
+ .nsa-head{padding:10px 12px;border-radius:22px}.nsa-av{width:44px;height:44px;border-radius:15px}.nsa-ht h2{font-size:17px}
+ .nsa-box{border-radius:22px}.nsa-chat{padding:14px 10px 8px}.nsa-bubble{max-width:86%;font-size:14px}
+ .nsa-mav{width:28px;height:28px;border-radius:10px}.nsa-mav.ghost{display:none}
+ .nsa-bw{max-width:100%}.nsa-tiles{grid-template-columns:repeat(2,1fr)}.nsa-tile b{font-size:16px}
+ .nsa-pl{grid-template-columns:repeat(2,1fr)}.nsa-age b{font-size:13.5px}
+ .nsa-input{padding:10px}.nsa-input input{height:44px}.nsa-send{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){.nsa *,.nsa{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+@media(max-width:700px){.top-right{gap:8px!important}.topbar .page-title{max-width:32vw!important;font-size:16px!important}.top-right .tb-btn,.top-right .search-pill{flex:none}}
+#sxUndo button,#sxUndo *{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -638,7 +783,7 @@ function saleEff(){let by={},out={};db.sales.forEach(s=>{(by[s.customer.toLowerC
 function qtyTxt(n){return Number(n).toLocaleString('en-IN',{maximumFractionDigits:3})}
 function renderSales(){let q=(document.getElementById('salesSearch')?.value||'').toLowerCase(),d=document.getElementById('salesDateFilter')?.value||'';let rows=db.sales.filter(s=>(!q||(s.customer+' '+s.flower).toLowerCase().includes(q))&&(!d||s.date===d));let eff=saleEff();document.getElementById('salesRows').innerHTML=rows.map(s=>{let e=eff[s.id]??s.pending,pend=e>0.004?`<span class="badge red">${money(e)}</span>`:(s.pending>0.004?`<span class="badge" style="background:#e3ecff;color:#2457c5" title="Adjusted from customer advance">Adv. adjusted</span>`:`<span class="badge green">Paid</span>`);return `<tr><td>${dmy(s.date)}</td><td>${esc(s.customer)}</td><td>${esc(s.flower)}</td><td>${s.qty>0?qtyTxt(s.qty):'—'}</td><td>${s.qty>0?money(s.rate):'—'}</td><td>${money(saleAmt(s))}</td><td>${money(s.box)}</td><td>${money(s.laguage)}</td><td><b>${money(s.total)}</b></td><td>${money(s.paid)}</td><td>${pend}</td><td><button class="btn small" onclick="mbShow(${JSON.stringify(s.customer).replace(/"/g,'&quot;')},'${s.date}')">Bill</button> <button class="btn light small" onclick="receivePayment(${s.id})">Collect</button> ${ab('sales',s.id)} <button class="btn danger small" onclick="cancelSales([${s.id}])">Cancel</button></td></tr>`}).join('')||emptyRow(12,'No sales found yet') }
 function clearSalesFilter(){document.getElementById('salesSearch').value='';document.getElementById('salesDateFilter').value='';renderSales()}
-function receivePayment(id){let s=db.sales.find(x=>x.id===id);if(!s)return;let amount=Number(prompt(`Pending for ${s.customer}: ${money(s.pending)}\nEnter amount received:`));if(!amount||amount<=0)return;if(amount>s.pending){alert('Amount is greater than pending balance.');return}s.paid+=amount;s.pending-=amount;db.incomes.unshift({id:Date.now(),ts:Date.now(),date:today(),customer:s.customer,amount,mode:'Cash',note:'Payment against sale',linked:true,alloc:[{id:s.id,x:amount}]});save();toast('Payment updated')}
+function receivePayment(id){let s=db.sales.find(x=>x.id===id);if(!s)return;let amount=r2(Number(String(prompt(`Pending for ${s.customer}: ${money(s.pending)}\nEnter amount received:`)).replace(/,/g,'')));if(!amount||!(amount>0))return;if(amount>s.pending+0.004){alert('Amount is greater than pending balance.');return}amount=Math.min(amount,s.pending);s.paid=r2(s.paid+amount);s.pending=r2(s.pending-amount);db.incomes.unshift({id:Date.now(),ts:Date.now(),date:today(),customer:s.customer,amount,mode:'Cash',note:'Payment against sale',linked:true,alloc:[{id:s.id,x:amount}]});save();toast('Payment updated')}
 document.getElementById('customersForm').onsubmit=e=>{e.preventDefault();let name=val('custName').trim();if(db.customers.some(c=>c.name.toLowerCase()===name.toLowerCase())){toast('Customer already exists');return}if(val('custPhone').replace(/\D/g,'').length<10){toast('Enter a valid WhatsApp number');return}db.customers.push({id:Date.now(),name,phone:val('custPhone').trim(),address:val('custAddress'),opening:num('custOpening')});save();e.target.reset();toggleForm('customerForm');toast('Customer added')};
 function renderCustomers(){let q=(document.getElementById('customerSearch')?.value||'').toLowerCase();let cs=db.customers.filter(c=>c.name.toLowerCase().includes(q));document.getElementById('customerRows').innerHTML=cs.map(c=>{let b=customerBalance(c.name),orders=db.sales.filter(s=>s.customer.toLowerCase()===c.name.toLowerCase()).length;return `<tr class="crm-row" onclick="viewCustomer(${c.id})"><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||'—')}</td><td>${orders}</td><td>${money(b.total)}</td><td>${money(b.paid)}</td><td>${b.pending?`<span class="badge red">${money(b.pending)}</span>`:money(0)}</td><td class="act" onclick="event.stopPropagation()"><button class="btn light small" onclick="openBilling(${c.id})">Bill</button> <button class="btn light small" onclick="viewCustomer(${c.id})">View</button> ${ab('customers',c.id)}</td></tr>`}).join('')||emptyRow(7,'No customers yet')}
 function dmy(d){return d?String(d).split('-').reverse().join('/'):''}
@@ -660,6 +805,7 @@ function cpCalc(){let S=cpState(),amt=r2(Number(document.getElementById('custPay
 function cpQuick(k){let S=cpState();document.getElementById('custPay').value=k==='full'?S.due:k==='half'?r2(S.due/2):'';cpCalc()}
 function collectAndPrint(id,act){let c=db.customers.find(x=>x.id===id);if(!c)return;CP.c=c;let S=cpState(),b=S.b,amt=(act==='pay'||act==='wa')?r2(Number(document.getElementById('custPay').value)||0):0,mode=document.getElementById('custMode').value,type=act==='pay'?'receipt':act==='full'?'full':'pending';
 if(act==='wa'&&amt)type='receipt';
+if(amt<0){alert('Payment amount cannot be negative.');return}
 if(act==='pay'&&!amt){alert('Enter the payment amount first.');return}
 if(amt>S.due+0.004){alert('Amount is more than the pending balance ('+money(S.due)+')');return}
 if(type==='receipt'&&!amt){alert('Payment Receipt needs a payment amount.');return}
@@ -1010,7 +1156,7 @@ function delta(c,p,upGood,vs){if(!vs||(!c&&!p))return '';
 function go(p,f){showPage(p);if(f){const el=$(f);if(el){if(el.style.display==='none')toggleForm(f);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}}}
 function dayDiff(d){return Math.max(0,Math.round((Date.parse(today())-Date.parse(d))/864e5))}
 function dlabel(d){const t=today();return d===t?'Today':d===add(t,-1)?'Yesterday':dmy(d)}
-function pendList(){return db.customers.map(c=>{const p=customerBalance(c.name).pending;if(!(p>0.004))return null;const b=pendingBills(c.name);return{c,p,age:b.length?dayDiff(b[0].date):null}}).filter(Boolean).sort((a,b)=>b.p-a.p)}
+function pendList(){const seen=new Set(db.customers.map(c=>String(c.name||'').trim().toLowerCase())),all=db.customers.slice();db.sales.forEach(s=>{const k=String(s.customer||'').trim().toLowerCase();if(k&&!seen.has(k)){seen.add(k);all.push({id:0,name:String(s.customer).trim(),phone:'',address:'',opening:0})}});return all.map(c=>{const p=customerBalance(c.name).pending;if(!(p>0.004))return null;const b=pendingBills(c.name);return{c,p,age:b.length?dayDiff(b[0].date):null}}).filter(Boolean).sort((a,b)=>b.p-a.p)}
 
 function renderTable(){
  const t=today(),y=add(t,-1);
@@ -2510,14 +2656,24 @@ window.restoreSale=function(at){
  (c.snaps||[]).forEach(n=>{const e=db.incomes.find(x=>x.id===n.id);if(e){e.alloc=(e.alloc||[]).concat([{id:c.sale.id,x:n.x}]);e.amount=r2(e.amount+n.x)}else db.incomes.unshift(n.inc)});
  db.cancelled.splice(i,1);save();toast('Bill restored');
 };
+window.deleteCancelled=function(at){
+ const i=(db.cancelled||[]).findIndex(c=>c.at===at);if(i<0)return;const c=db.cancelled[i].sale;
+ if(!confirm('Permanently delete this cancelled bill?\n\n'+c.customer+' · '+dmy(c.date)+' · '+money(c.total)+'\n\nThis cannot be undone and it can no longer be restored.'))return;
+ db.cancelled.splice(i,1);save();toast('Cancelled bill deleted');
+};
+window.clearCancelled=function(){
+ const n=(db.cancelled||[]).length;if(!n)return;
+ if(!confirm('Permanently delete all '+n+' cancelled bills?\n\nThis cannot be undone and they can no longer be restored.'))return;
+ db.cancelled=[];save();toast('All cancelled bills deleted');
+};
 window.renderCancelled=function(){
  let box=q('cxCard');const pg=q('page-sales');if(!pg)return;
  if(!box){box=document.createElement('div');box.id='cxCard';box.className='card';box.style.marginTop='16px';pg.appendChild(box)}
  const L=db.cancelled||[];
  if(!L.length){box.style.display='none';return}
  box.style.display='';
- box.innerHTML='<div class="section-head"><h3>Cancelled bills</h3><span>'+L.length+' cancelled · not counted in any balance</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Qty</th><th>Total</th><th>Cancelled on</th><th></th></tr></thead><tbody>'+
- L.map(c=>{const s=c.sale;return '<tr><td>'+dmy(s.date)+'</td><td>'+esc(s.customer)+'</td><td>'+(s.qty>0?qtyTxt(s.qty):'—')+'</td><td><b>'+money(s.total)+'</b></td><td>'+dmy(new Date(c.at).toISOString().slice(0,10))+'</td><td><button class="btn light small" onclick="restoreSale('+c.at+')">Restore</button></td></tr>'}).join('')+'</tbody></table></div>';
+ box.innerHTML='<div class="section-head"><h3>Cancelled bills</h3><span>'+L.length+' cancelled · not counted in any balance <button class="btn danger small" style="margin-left:10px" onclick="clearCancelled()">Delete all</button></span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Qty</th><th>Total</th><th>Cancelled on</th><th></th></tr></thead><tbody>'+
+ L.map(c=>{const s=c.sale;return '<tr><td>'+dmy(s.date)+'</td><td>'+esc(s.customer)+'</td><td>'+(s.qty>0?qtyTxt(s.qty):'—')+'</td><td><b>'+money(s.total)+'</b></td><td>'+dmy(new Date(c.at).toISOString().slice(0,10))+'</td><td><button class="btn light small" onclick="restoreSale('+c.at+')">Restore</button> <button class="btn danger small" onclick="deleteCancelled('+c.at+')">Delete</button></td></tr>'}).join('')+'</tbody></table></div>';
 };
 const _rs=window.renderSales;window.renderSales=function(){_rs.apply(this,arguments);try{renderCancelled()}catch(e){console.error(e)}};
 try{renderCancelled()}catch(e){}
@@ -4236,5 +4392,717 @@ boot();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('[sw]',e)})});
 }
+</script>
+<script id="nsaPA">
+/* ===== PA : Tamil business assistant (sales analyst, month-end dues, human-like typing) ===== */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const K=s=>String(s==null?'':s).trim().toLowerCase();
+const r2=n=>Math.round((+n||0)*100)/100;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TM=['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
+const WD=['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
+const MEN=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const MTA=[['ஜனவரி','jan'],['பிப்ரவரி','feb'],['மார்ச்','mar'],['ஏப்ரல்','apr'],['மே','may'],['ஜூன்','jun'],['ஜூலை','jul'],['ஆகஸ்ட்','aug'],['செப்டம்பர்','sep'],['அக்டோபர்','oct'],['நவம்பர்','nov'],['டிசம்பர்','dec']];
+const M=n=>money(n);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dayDiff=(a,b)=>Math.round((Date.UTC(...b.split('-').map((x,i)=>i==1?x-1:+x))-Date.UTC(...a.split('-').map((x,i)=>i==1?x-1:+x)))/864e5);
+const fdate=s=>{const d=pd(s);return d.getDate()+' '+TM[d.getMonth()]+' '+d.getFullYear()};
+const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------------- data helpers ---------------- */
+function allCust(){
+  const seen=new Set(),L=[];
+  db.customers.forEach(c=>{seen.add(K(c.name));L.push(c)});
+  db.sales.forEach(s=>{const k=K(s.customer);if(k&&!seen.has(k)){seen.add(k);L.push({id:0,name:String(s.customer).trim(),phone:'',address:'',opening:0})}});
+  return L;
+}
+function evAll(){return allCust().map(c=>({c,ev:cdBuild(c).ev}))}
+function periodOf(q){
+  const n=K(q),t=today(),T=pd(t),y=T.getFullYear(),mo=T.getMonth();
+  const mk=(from,to,label)=>({from,to,label});
+  const has=(...w)=>w.some(x=>n.includes(x));
+  if(has('நேற்று','yesterday')){const d=new Date(T);d.setDate(d.getDate()-1);return mk(iso(d),iso(d),'நேற்று ('+fdate(iso(d))+')')}
+  if(has('இன்று','today','இன்றைய'))return mk(t,t,'இன்று ('+fdate(t)+')');
+  if(has('இந்த வாரம்','this week','week','வாரம்')){const d=new Date(T);d.setDate(d.getDate()-((d.getDay()+6)%7));return mk(iso(d),t,'இந்த வாரம்')}
+  if(has('கடந்த மாதம்','போன மாதம்','last month','previous month')){const f=new Date(y,mo-1,1),e=new Date(y,mo,0);return mk(iso(f),iso(e),TM[f.getMonth()]+' '+f.getFullYear()+' (கடந்த மாதம்)')}
+  if(has('இந்த ஆண்டு','this year','வருடம்','ஆண்டு'))return mk(y+'-01-01',t,y+' ஆண்டு')
+  if(has('எல்லா','all time','மொத்த காலம்','இதுவரை'))return mk('0000-01-01',t,'இதுவரை உள்ள எல்லா நாட்களும்');
+  for(let i=0;i<12;i++){
+    if(n.includes(MEN[i])||n.includes(MTA[i][0])){
+      let yy=y;if(i>mo)yy=y-1;
+      const f=new Date(yy,i,1),e=new Date(yy,i+1,0);
+      return mk(iso(f),iso(e),TM[i]+' '+yy);
+    }
+  }
+  const f=new Date(y,mo,1);return mk(iso(f),t,TM[mo]+' '+y+' (இந்த மாதம்)');
+}
+function statsFor(from,to){
+  let sales=0,coll=0;const days={},byC={},wd=[0,0,0,0,0,0,0],modes={};
+  evAll().forEach(({c,ev})=>ev.forEach(e=>{
+    if(!e.d||e.d<from||e.d>to)return;
+    if(e.o===1){sales+=e.dr;days[e.d]=(days[e.d]||0)+e.dr;byC[c.name]=(byC[c.name]||0)+e.dr;wd[pd(e.d).getDay()]+=e.dr}
+    if(e.cr>0){coll+=e.cr;const m=(e.m||String(e.n||'').split(' ·')[0]||'Cash').trim()||'Cash';modes[m]=(modes[m]||0)+e.cr}
+  }));
+  const rows=db.sales.filter(s=>s.date>=from&&s.date<=to);
+  const qty=rows.reduce((a,s)=>a+(+s.qty||0),0),amt=rows.reduce((a,s)=>a+(+s.amount||0),0);
+  const newPend=rows.reduce((a,s)=>a+Math.max(0,+s.pending||0),0);
+  const purch=db.purchases.filter(p=>p.date>=from&&p.date<=to).reduce((a,p)=>a+(+p.total||0),0);
+  const exps=db.expenses.filter(x=>x.date>=from&&x.date<=to);
+  const expT=exps.reduce((a,x)=>a+(+x.amount||0),0);
+  return {sales:r2(sales),coll:r2(coll),bills:rows.length,qty,avgRate:qty?r2(amt/qty):0,newPend:r2(newPend),days,byC,wd,modes,purch:r2(purch),exps,expT:r2(expT),profit:r2(sales-purch-expT),activeDays:Object.keys(days).length};
+}
+function dueList(asOf){
+  const t=today(),out=[];
+  evAll().forEach(({c,ev})=>{
+    let bal=0;ev.forEach(e=>{if((e.d||'')<=asOf)bal+=e.dr-e.cr});
+    bal=r2(bal);if(bal<=0.004)return;
+    let pb=[];try{pb=pendingBills(c.name).filter(s=>s.date<=asOf)}catch(e){}
+    const oldest=pb.length?pb[0].date:null,end=asOf>t?t:asOf;
+    out.push({c,bal,bills:pb.length,oldest,age:oldest?Math.max(0,dayDiff(oldest,end)):null});
+  });
+  return out.sort((a,b)=>b.bal-a.bal);
+}
+function bucket(list){
+  const b={w:{n:0,a:0},m:{n:0,a:0},o:{n:0,a:0}};
+  list.forEach(x=>{const k=x.age==null||x.age>30?'o':x.age>7?'m':'w';b[k].n++;b[k].a+=x.bal});
+  return b;
+}
+function suppliers(){
+  const o=[];try{plNames().forEach(n=>{const v=plNet(n);if(Math.abs(v)>0.004)o.push({n,v:r2(v)})})}catch(e){}
+  return o.sort((a,b)=>b.v-a.v);
+}
+function monthSeries(k){
+  const T=pd(today()),out=[];
+  for(let i=k-1;i>=0;i--){
+    const f=new Date(T.getFullYear(),T.getMonth()-i,1),e=new Date(T.getFullYear(),T.getMonth()-i+1,0);
+    const to=i===0?today():iso(e),s=statsFor(iso(f),to);
+    out.push({l:TM[f.getMonth()].slice(0,4),sales:s.sales,coll:s.coll,full:TM[f.getMonth()]});
+  }
+  return out;
+}
+const pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+
+/* ---------------- block (rich card) builders ---------------- */
+const tile=(label,val,cls,fmt)=>`<div class="nsa-tile ${cls||''}"><small>${esc(label)}</small><b class="nsa-n" data-v="${+val||0}" data-f="${fmt||'m'}">${fmt==='p'?'0%':'₹0.00'}</b></div>`;
+const tiles=a=>`<div class="nsa-card nsa-tiles">${a.join('')}</div>`;
+function barsCard(series,title){
+  const mx=Math.max(1,...series.map(s=>Math.max(s.sales,s.coll)));
+  return `<div class="nsa-card"><h4>${esc(title)}</h4><div class="nsa-bars">${series.map((s,i)=>`<div class="nsa-bcol" style="--i:${i}"><div class="nsa-bpair"><i class="b1" data-h="${Math.round(s.sales/mx*100)}" title="${esc(s.full)}: ${esc(M(s.sales))}"></i><i class="b2" data-h="${Math.round(s.coll/mx*100)}" title="${esc(M(s.coll))}"></i></div><span>${esc(s.l)}</span><em>${s.sales?esc(shortM(s.sales)):'-'}</em></div>`).join('')}</div><div class="nsa-legend"><span><i class="b1"></i>விற்பனை</span><span><i class="b2"></i>வசூல்</span></div></div>`;
+}
+function shortM(v){return v>=100000?'₹'+(v/100000).toFixed(1)+'L':v>=1000?'₹'+(v/1000).toFixed(1)+'K':'₹'+Math.round(v)}
+function rankCard(title,rows,total,unit){
+  if(!rows.length)return '';
+  const mx=Math.max(1,rows[0][1]);
+  return `<div class="nsa-card"><h4>${esc(title)}</h4>${rows.map((r,i)=>`<div class="nsa-rank" style="--i:${i}"><div class="nsa-rk"><span class="nsa-no">${i+1}</span><b>${esc(r[0])}</b><em>${esc(M(r[1]))}${total?` <u>${Math.round(r[1]/total*100)}%</u>`:''}</em></div><div class="nsa-track"><i data-w="${Math.round(r[1]/mx*100)}"></i></div></div>`).join('')}</div>`;
+}
+function ageTag(age){
+  if(age==null)return `<span class="nsa-tag t-o">முந்தைய பாக்கி</span>`;
+  const c=age>30?'t-r':age>7?'t-a':'t-g';
+  return `<span class="nsa-tag ${c}">${age} நாட்கள்</span>`;
+}
+function dueCard(list,title,asOf){
+  if(!list.length)return '';
+  const tot=list.reduce((a,x)=>a+x.bal,0);
+  return `<div class="nsa-card"><h4>${esc(title)}</h4><div class="nsa-dues">${list.map((x,i)=>`<div class="nsa-due" style="--i:${i}"><div class="nsa-dn"><b>${esc(x.c.name)}</b><small>${x.bills?x.bills+' பில் · ':''}${x.oldest?'பழைய பில் '+esc(fdate(x.oldest)):'தொடக்க பாக்கி'}</small></div>${ageTag(x.age)}<strong>${esc(M(x.bal))}</strong><div class="nsa-acts"><button data-act="wa" data-n="${esc(x.c.name)}" data-a="${x.bal}" title="WhatsApp நினைவூட்டல்">WhatsApp</button>${x.c.phone?`<a href="tel:${esc(x.c.phone)}" data-act="tel">அழை</a>`:''}${x.c.id?`<button data-act="bill" data-id="${x.c.id}">வசூல்</button>`:''}</div></div>`).join('')}</div><div class="nsa-total"><span>மொத்தம் ${list.length} பேர்</span><strong data-v="${tot}" class="nsa-n" data-f="m">₹0.00</strong></div></div>`;
+}
+const chip=(t,q)=>`<button class="nsa-chip" data-act="ask" data-q="${esc(q||t)}">${esc(t)}</button>`;
+
+/* ---------------- brain: understand question & build reply ---------------- */
+function greetWord(){const h=new Date().getHours();return h<12?'காலை வணக்கம்':h<16?'மதிய வணக்கம்':h<20?'மாலை வணக்கம்':'இரவு வணக்கம்'}
+const CH={
+  today:['இன்றைய விற்பனை','இன்றைய விற்பனை எவ்வளவு?'],
+  mend:['மாத இறுதி - யார் பாக்கி?','மாத இறுதி யார் பாக்கி தரணும்'],
+  full:['முழு விற்பனை பகுப்பாய்வு','முழு விற்பனை பகுப்பாய்வு சொல்லு'],
+  top:['சிறந்த வாடிக்கையாளர்கள்','சிறந்த வாடிக்கையாளர்கள் யார்'],
+  sup:['சப்ளையருக்கு கொடுக்க வேண்டியது','சப்ளையருக்கு எவ்வளவு கொடுக்கணும்'],
+  exp:['இந்த மாத செலவு','இந்த மாத செலவு எவ்வளவு'],
+  profit:['லாபம் எவ்வளவு?','இந்த மாத லாபம் எவ்வளவு'],
+  over:['முதலில் யாரிடம் வசூல் செய்யணும்?','முதலில் வசூல் செய்ய வேண்டியவர்கள் overdue'],
+  coll:['இன்று வசூல் ஆன பணம்','இன்று வசூல் ஆன பணம்'],
+  cmp:['இந்த மாதம் vs கடந்த மாதம்','இந்த மாதம் கடந்த மாதம் ஒப்பீடு'],
+  idle:['இன்னும் வாங்காத வாடிக்கையாளர்கள்','இந்த மாதம் இன்னும் வாங்காதவர்கள் inactive'],
+  cust:['வாடிக்கையாளர் கணக்கு','வாடிக்கையாளர் கணக்கு பார்க்க'],
+  last:['கடந்த மாத பகுப்பாய்வு','கடந்த மாத விற்பனை பகுப்பாய்வு']
+};
+const ALLQ=['today','over','mend','coll','cmp','idle','cust','profit','sup','exp','full'];
+const chipSet=(...k)=>k.map(x=>chip(CH[x][0],CH[x][1])).join('');
+
+function rWelcome(){
+  const t=today(),s=statsFor(t,t),dl=dueList(t),tot=dl.reduce((a,x)=>a+x.bal,0);
+  let tx=greetWord()+'! நான் உங்கள் Noor Safra PA. ';
+  tx+=s.bills?`இன்று இதுவரை **${s.bills} பில்**, மொத்தம் **${M(s.sales)}** விற்பனை ஆகியுள்ளது. `:'இன்று இதுவரை விற்பனை பதிவு ஆகவில்லை. ';
+  tx+=dl.length?`இப்போது **${dl.length} வாடிக்கையாளர்கள்** சேர்ந்து **${M(tot)}** பாக்கி தர வேண்டும். `:'இப்போது யாரிடமும் பாக்கி இல்லை, அருமை! ';
+  tx+='கீழே உள்ள கேள்விகளில் எதையாவது தட்டுங்கள்.';
+  return {text:tx,chips:chipSet(...ALLQ),good:!dl.length};
+}
+function rSales(q){
+  const p=periodOf(q),s=statsFor(p.from,p.to);
+  if(!s.bills&&!s.coll)return {text:`**${p.label}** காலத்தில் விற்பனை எதுவும் பதிவாகவில்லை.`,chips:chipSet('full','mend','last')};
+  let tx=`**${p.label}** — மொத்தம் **${s.bills} பில்களில் ${M(s.sales)}** விற்பனை ஆகியுள்ளது. `;
+  tx+=`அந்த காலத்தில் **${M(s.coll)}** பணம் வசூல் ஆகியுள்ளது`+(s.newPend>0?`, புதிய பில்களில் **${M(s.newPend)}** பாக்கி உள்ளது.`:'.');
+  if(s.qty)tx+=` மொத்தம் ${s.qty} பூக்கள் விற்பனை, சராசரி விலை ${M(s.avgRate)}.`;
+  const top=Object.entries(s.byC).sort((a,b)=>b[1]-a[1]);
+  if(top.length)tx+=` அதிகம் வாங்கியவர் **${top[0][0]}** (${M(top[0][1])}).`;
+  return {text:tx,blocks:[tiles([tile('விற்பனை',s.sales,'c1'),tile('வசூல்',s.coll,'c2'),tile('புதிய பாக்கி',s.newPend,'c3')])],chips:chipSet('full','mend','top'),good:s.newPend<=0.004&&s.sales>0};
+}
+function rFull(q){
+  const p=periodOf(q),s=statsFor(p.from,p.to);
+  const f=new Date(pd(p.from)),e=pd(p.to);
+  const span=Math.max(1,dayDiff(p.from,p.to)+1);
+  const pf=new Date(f);pf.setMonth(pf.getMonth()-1);
+  let ps=null;
+  if(/\(இந்த மாதம்\)|கடந்த மாதம்/.test(p.label)||(pd(p.from).getDate()===1)){
+    const pm=new Date(pd(p.from).getFullYear(),pd(p.from).getMonth()-1,1);
+    const pe=new Date(pm.getFullYear(),pm.getMonth()+1,0);
+    const lim=Math.min(pe.getDate(),pd(p.to).getDate());
+    ps=statsFor(iso(pm),/\(இந்த மாதம்\)/.test(p.label)?iso(new Date(pm.getFullYear(),pm.getMonth(),lim)):iso(pe));
+  }
+  if(!s.bills&&!s.coll)return {text:`**${p.label}** காலத்தில் பகுப்பாய்வு செய்ய விற்பனை பதிவு இல்லை.`,chips:chipSet('last','mend')};
+  const dl=dueList(today()),bk=bucket(dl),dtot=dl.reduce((a,x)=>a+x.bal,0);
+  const rate=s.sales?Math.round(s.coll/s.sales*100):0;
+  const dk=Object.entries(s.days).sort((a,b)=>b[1]-a[1]);
+  const wdBest=s.wd.indexOf(Math.max(...s.wd));
+  let tx=`**${p.label}** விற்பனை பகுப்பாய்வு தயார். `;
+  tx+=`மொத்த விற்பனை **${M(s.sales)}** (${s.bills} பில்கள்), வசூல் **${M(s.coll)}**. `;
+  if(ps&&ps.sales){const c=pct(s.sales,ps.sales);tx+=c>=0?`கடந்த மாத இதே காலத்தை விட விற்பனை **${c}% உயர்ந்துள்ளது**. `:`கடந்த மாத இதே காலத்தை விட விற்பனை **${Math.abs(c)}% குறைந்துள்ளது**. `}
+  if(dk.length)tx+=`சிறந்த நாள் **${fdate(dk[0][0])}** (${M(dk[0][1])}). `;
+  if(s.activeDays)tx+=`நாள் சராசரி ${M(s.sales/Math.max(1,Math.min(span,s.activeDays)))}. `;
+  if(s.sales)tx+=`வாரத்தில் **${WD[wdBest]}** கிழமை அதிகம் விற்பனை ஆகிறது. `;
+  tx+=dl.length?`இப்போதைய மொத்த பாக்கி **${M(dtot)}** (${dl.length} பேர்).`:'இப்போது யாரிடமும் பாக்கி இல்லை.';
+  const bl=[];
+  bl.push(tiles([tile('விற்பனை',s.sales,'c1'),tile('வசூல்',s.coll,'c2'),tile('வசூல் விகிதம்',Math.min(rate,999),'c4','p'),tile('புதிய பாக்கி',s.newPend,'c3')]));
+  bl.push(barsCard(monthSeries(6),'கடந்த 6 மாத விற்பனை Vs வசூல்'));
+  const tc=Object.entries(s.byC).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  bl.push(rankCard('முன்னணி 5 வாடிக்கையாளர்கள்',tc,s.sales));
+  if(dl.length)bl.push(`<div class="nsa-card"><h4>பாக்கி வயது (இப்போது)</h4><div class="nsa-age"><div class="g"><small>0-7 நாட்கள்</small><b>${M(bk.w.a)}</b><em>${bk.w.n} பேர்</em></div><div class="a"><small>8-30 நாட்கள்</small><b>${M(bk.m.a)}</b><em>${bk.m.n} பேர்</em></div><div class="r"><small>30+ நாட்கள்</small><b>${M(bk.o.a)}</b><em>${bk.o.n} பேர்</em></div></div></div>`);
+  const mo=Object.entries(s.modes).sort((a,b)=>b[1]-a[1]);
+  const MT={Cash:'ரொக்கம்',UPI:'UPI','Bank Transfer':'வங்கி',Bank:'வங்கி'};
+  if(mo.length)bl.push(rankCard('பணம் வந்த முறை',mo.map(x=>[MT[x[0]]||x[0],x[1]]),s.coll));
+  bl.push(`<div class="nsa-card"><h4>லாப மதிப்பீடு</h4><div class="nsa-pl"><div><small>விற்பனை</small><b>${M(s.sales)}</b></div><div><small>− கொள்முதல்</small><b>${M(s.purch)}</b></div><div><small>− செலவு</small><b>${M(s.expT)}</b></div><div class="${s.profit>=0?'pos':'neg'}"><small>= மதிப்பீட்டு லாபம்</small><b>${M(s.profit)}</b></div></div><p class="nsa-note">இது பில் அடிப்படையிலான தோராய கணக்கு; கையிருப்பு சரக்கு சேர்க்கப்படவில்லை.</p></div>`);
+  const adv=[];
+  if(dl.length){const t1=dl[0];adv.push(`முதலில் **${t1.c.name}** (${M(t1.bal)}${t1.age!=null?', '+t1.age+' நாட்கள்':''}) அவர்களிடம் பேசுங்கள் — அதிக பாக்கி இவருடையது.`)}
+  const old=dl.filter(x=>x.age!=null&&x.age>30);if(old.length)adv.push(`${old.length} பேரின் பாக்கி 30 நாட்களுக்கு மேல் ஆகிறது; இவர்களுக்கு இன்றே நினைவூட்டல் அனுப்புவது நல்லது.`);
+  if(rate<70&&s.sales)adv.push(`வசூல் விகிதம் ${rate}% தான். பில் போடும்போதே முன்பணம் / பாதி பணம் வாங்கினால் பாக்கி குறையும்.`);
+  if(tc.length&&s.sales&&tc[0][1]/s.sales>0.5)adv.push(`விற்பனையில் ${Math.round(tc[0][1]/s.sales*100)}% ஒரே வாடிக்கையாளரிடம் (${tc[0][0]}) இருந்து வருகிறது; புதிய வாடிக்கையாளர்களை சேர்த்தால் ஆபத்து குறையும்.`);
+  if(s.profit<0)adv.push('இந்த காலத்தில் செலவு + கொள்முதல் விற்பனையை விட அதிகம். செலவுகளை சரிபாருங்கள்.');
+  if(!adv.length)adv.push('எல்லாம் நல்ல நிலையில் உள்ளது. இதே வேகத்தில் தொடருங்கள்!');
+  bl.push(`<div class="nsa-card nsa-adv"><h4>என் பரிந்துரைகள்</h4>${adv.map((a,i)=>`<p style="--i:${i}">${mdb(a)}</p>`).join('')}</div>`);
+  return {text:tx,blocks:bl,chips:chipSet('mend','top','profit','exp'),good:rate>=90&&!dl.length};
+}
+const mdb=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function rMonthEnd(q){
+  const n=K(q);let asOf=today(),lab='இன்றைய நிலவரப்படி';
+  const named=/(நவம்பர்|டிசம்பர்|ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்)/.test(q)||MEN.some(m=>n.includes(m));
+  if(/கடந்த மாதம்|போன மாதம்|last month/.test(n)||named){const p=periodOf(q);asOf=p.to;lab=fdate(asOf)+' (மாத இறுதி) நிலவரப்படி'}
+  else{lab='இன்றைய ('+fdate(today())+') நிலவரப்படி'}
+  const list=dueList(asOf),tot=r2(list.reduce((a,x)=>a+x.bal,0));
+  if(!list.length)return {text:`**${lab}** யாரிடமும் பாக்கி இல்லை. எல்லா பணமும் வசூல் ஆகிவிட்டது. வாழ்த்துகள்!`,chips:chipSet('full','top','last'),good:true};
+  const bk=bucket(list);
+  let tx=`**${lab}** **${list.length} வாடிக்கையாளர்கள்** மொத்தம் **${M(tot)}** பாக்கி தர வேண்டும். `;
+  tx+=`அதிகம் தர வேண்டியவர் **${list[0].c.name}** — ${M(list[0].bal)}`+(list[0].age!=null?` (${list[0].age} நாட்களாக)`:'')+'. ';
+  if(bk.o.n)tx+=`30 நாட்களுக்கு மேல் ${bk.o.n} பேர் (${M(bk.o.a)}) உள்ளனர். `;
+  tx+='இந்த பாக்கி அடுத்த மாத பில்லில் "முந்தைய பாக்கி"யாக தானாகவே சேர்ந்து வரும்; அவர்கள் பணம் கொடுத்தால் அது அதிலிருந்து குறையும். ஒவ்வொருவருக்கும் கீழே WhatsApp நினைவூட்டல் அனுப்பலாம்.';
+  return {text:tx,blocks:[tiles([tile('மொத்த பாக்கி',tot,'c3'),tile('0-30 நாட்கள்',bk.w.a+bk.m.a,'c2'),tile('30+ நாட்கள்',bk.o.a,'c1')]),dueCard(list,'யார் எவ்வளவு தர வேண்டும்',asOf)],chips:chipSet('full','over','sup')};
+}
+function rCarry(){
+  const list=dueList(today());
+  const T=pd(today()),nx=new Date(T.getFullYear(),T.getMonth()+1,1);
+  if(!list.length)return {text:'இப்போது யாரிடமும் பாக்கி இல்லை, அதனால் அடுத்த மாதத்திற்கு சேர்க்க எதுவும் இல்லை.',chips:chipSet('full','today')};
+  const x=list[0];
+  let tx=`ஆம், சேரும். ஒரு வாடிக்கையாளர் இந்த மாதம் பணம் தராமல் விட்டால், அந்த பாக்கி **${TM[nx.getMonth()]} ${nx.getFullYear()}** மாத பில்லில் **"முந்தைய பாக்கி"** என்ற வரியாக தானாகவே சேர்ந்து வரும். அதன்பிறகு புதிய விற்பனை சேர்ந்து மொத்த மீதம் காட்டப்படும். `;
+  tx+=`அவர் பாதி பணம் கொடுத்தால், மீதமுள்ள தொகை மட்டுமே அடுத்த மாதம் வரும் — பணம் எப்போதும் மிகப் பழைய பில்லில் முதலில் கழியும். `;
+  tx+=`உதாரணமாக **${x.c.name}**: இன்றைய பாக்கி **${M(x.bal)}**, அது அடுத்த மாத பில்லில் முந்தைய பாக்கியாக வரும்.`;
+  return {text:tx,blocks:[dueCard(list.slice(0,5),'அடுத்த மாதம் சேரப்போகும் பாக்கி (முதல் 5)',today())],chips:chipSet('mend','full')};
+}
+function rTop(q){
+  const p=periodOf(q),s=statsFor(p.from,p.to),rows=Object.entries(s.byC).sort((a,b)=>b[1]-a[1]).slice(0,7);
+  if(!rows.length)return {text:`**${p.label}** காலத்தில் விற்பனை இல்லை.`,chips:chipSet('full','mend')};
+  return {text:`**${p.label}** அதிகம் வாங்கிய வாடிக்கையாளர் **${rows[0][0]}** — ${M(rows[0][1])}. முதல் ${rows.length} பேர் மொத்த விற்பனையில் ${Math.round(rows.reduce((a,r)=>a+r[1],0)/Math.max(1,s.sales)*100)}% தருகின்றனர்.`,blocks:[rankCard('முன்னணி வாடிக்கையாளர்கள்',rows,s.sales)],chips:chipSet('full','mend','sup')};
+}
+function rSupplier(){
+  const L=suppliers(),give=L.filter(x=>x.v>0),adv=L.filter(x=>x.v<0),tot=r2(give.reduce((a,x)=>a+x.v,0));
+  if(!give.length)return {text:'சப்ளையர்களுக்கு நீங்கள் கொடுக்க வேண்டிய பாக்கி எதுவும் இல்லை.'+(adv.length?` ${adv.length} சப்ளையரிடம் உங்கள் முன்பணம் உள்ளது.`:''),chips:chipSet('mend','full'),good:true};
+  const rows=give.map(x=>[x.n,x.v]);
+  return {text:`நீங்கள் **${give.length} சப்ளையர்களுக்கு** மொத்தம் **${M(tot)}** கொடுக்க வேண்டும். அதிகம் கொடுக்க வேண்டியவர் **${give[0].n}** (${M(give[0].v)}).`+(adv.length?` ${adv.length} சப்ளையரிடம் உங்கள் முன்பணம் உள்ளது.`:''),blocks:[tiles([tile('கொடுக்க வேண்டியது',tot,'c3'),tile('சப்ளையர்',give.length,'c4','c')]),rankCard('சப்ளையர் பாக்கி',rows.slice(0,8),tot)],chips:chipSet('mend','exp','full')};
+}
+function rExpense(q){
+  const p=periodOf(q),s=statsFor(p.from,p.to);
+  if(!s.exps.length)return {text:`**${p.label}** காலத்தில் செலவு எதுவும் பதிவாகவில்லை.`,chips:chipSet('profit','full')};
+  const g={};s.exps.forEach(x=>{const k=x.name||x.category||'மற்றவை';g[k]=(g[k]||0)+(+x.amount||0)});
+  const rows=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,7);
+  return {text:`**${p.label}** மொத்த செலவு **${M(s.expT)}** (${s.exps.length} பதிவுகள்). அதிக செலவு **${rows[0][0]}** — ${M(rows[0][1])}.`+(s.sales?` இது விற்பனையில் ${Math.round(s.expT/s.sales*100)}%.`:''),blocks:[tiles([tile('மொத்த செலவு',s.expT,'c3'),tile('விற்பனை',s.sales,'c1')]),rankCard('செலவு வகைகள்',rows,s.expT)],chips:chipSet('profit','full','sup')};
+}
+function rProfit(q){
+  const p=periodOf(q),s=statsFor(p.from,p.to);
+  const good=s.profit>=0;
+  return {text:`**${p.label}** விற்பனை ${M(s.sales)}, கொள்முதல் ${M(s.purch)}, செலவு ${M(s.expT)}. அதன்படி மதிப்பீட்டு ${good?'லாபம்':'நஷ்டம்'} **${M(Math.abs(s.profit))}**. இது பில் அடிப்படையிலான தோராய கணக்கு; வராத பாக்கியும், கையிருப்பு சரக்கும் இதில் கணக்கிடப்படவில்லை.`,blocks:[`<div class="nsa-card"><h4>லாப மதிப்பீடு</h4><div class="nsa-pl"><div><small>விற்பனை</small><b>${M(s.sales)}</b></div><div><small>− கொள்முதல்</small><b>${M(s.purch)}</b></div><div><small>− செலவு</small><b>${M(s.expT)}</b></div><div class="${good?'pos':'neg'}"><small>= ${good?'லாபம்':'நஷ்டம்'}</small><b>${M(Math.abs(s.profit))}</b></div></div></div>`],chips:chipSet('full','exp','mend'),good:good&&s.sales>0};
+}
+function rCollection(q){
+  const p=periodOf(q),s=statsFor(p.from,p.to);
+  const pay={};evAll().forEach(({c,ev})=>ev.forEach(e=>{if(e.d&&e.d>=p.from&&e.d<=p.to&&e.cr>0)pay[c.name]=(pay[c.name]||0)+e.cr}));
+  const who=Object.entries(pay).sort((a,b)=>b[1]-a[1]).slice(0,10),md=Object.entries(s.modes).sort((a,b)=>b[1]-a[1]);
+  if(!who.length)return {text:`**${p.label}** பணம் எதுவும் வசூல் ஆகவில்லை.`,chips:chipSet('over','mend','today')};
+  const bl=[tiles([tile('வசூல்',s.coll,'c2'),tile('விற்பனை',s.sales,'c1')])];
+  if(md.length)bl.push(rankCard('எந்த முறையில் வந்தது (Cash / UPI / Bank)',md,s.coll));
+  bl.push(rankCard('யார் எவ்வளவு கொடுத்தார்கள்',who,s.coll));
+  return {text:`**${p.label}** மொத்தம் **${M(s.coll)}** பணம் வசூல் ஆகியுள்ளது (${who.length} வாடிக்கையாளர்கள்). அதிகம் கொடுத்தவர் **${who[0][0]}** — ${M(who[0][1])}.`,blocks:bl,chips:chipSet('over','mend','cmp'),good:s.coll>0};
+}
+function rCustomer(c){
+  const ev=cdBuild(c).ev,bal=customerBalance(c.name);
+  const sales=ev.filter(e=>e.o===1),pays=ev.filter(e=>e.cr>0);
+  const last=sales.length?sales[sales.length-1]:null,lp=pays.length?pays[pays.length-1]:null;
+  let pb=[];try{pb=pendingBills(c.name)}catch(e){}
+  const t=today(),age=pb.length?dayDiff(pb[0].date,t):null;
+  let tx=`**${c.name}** — இதுவரை மொத்தம் **${M(bal.total)}** மதிப்புக்கு வாங்கியுள்ளார், **${M(bal.paid)}** செலுத்தியுள்ளார். `;
+  if(bal.pending>0.004)tx+=`இப்போது **${M(bal.pending)}** பாக்கி தர வேண்டும்`+(age!=null?`; மிகப் பழைய பில் ${age} நாட்கள் ஆகிறது.`:'.');
+  else if(bal.advance>0.004)tx+=`இவரிடம் **${M(bal.advance)}** முன்பணம் உள்ளது; பாக்கி இல்லை.`;
+  else tx+='இவருக்கு பாக்கி எதுவும் இல்லை.';
+  if(last)tx+=` கடைசி ஆர்டர் ${fdate(last.d)}.`;
+  if(lp)tx+=` கடைசியாக ${fdate(lp.d)} அன்று ${M(lp.cr)} பணம் தந்தார்.`;
+  const rows=ev.slice(-5).reverse().map(e=>`<tr><td>${e.d?esc(fdate(e.d)):'-'}</td><td>${e.o===1?'விற்பனை':e.o===2?'பணம் பெற்றது':'தொடக்க பாக்கி'}</td><td class="r">${e.dr?esc(M(e.dr)):''}</td><td class="r g">${e.cr?esc(M(e.cr)):''}</td></tr>`).join('');
+  const btns=`<div class="nsa-acts nsa-big">${bal.pending>0.004?`<button data-act="wa" data-n="${esc(c.name)}" data-a="${bal.pending}">WhatsApp நினைவூட்டல்</button>`:''}${c.phone?`<a href="tel:${esc(c.phone)}" data-act="tel">அழை</a>`:''}${c.id?`<button data-act="bill" data-id="${c.id}">பணம் வசூல்</button><button data-act="cust" data-id="${c.id}">முழு விவரம்</button>`:''}</div>`;
+  return {text:tx,blocks:[tiles([tile('மொத்த பில்',bal.total,'c1'),tile('செலுத்தியது',bal.paid,'c2'),tile(bal.pending>0.004?'பாக்கி':'முன்பணம்',bal.pending>0.004?bal.pending:bal.advance,bal.pending>0.004?'c3':'c4')]),`<div class="nsa-card"><h4>சமீபத்திய பதிவுகள்</h4><table class="nsa-tb"><thead><tr><th>தேதி</th><th>வகை</th><th class="r">பில்</th><th class="r">பணம்</th></tr></thead><tbody>${rows}</tbody></table>${btns}</div>`],chips:chipSet('mend','full'),good:bal.pending<=0.004};
+}
+function rOverdue(){
+  const t=today(),all=dueList(t),list=all.filter(x=>x.age==null||x.age>=15).sort((a,b)=>(b.age==null?99999:b.age)-(a.age==null?99999:a.age)||b.bal-a.bal);
+  if(!list.length)return {text:'15 நாட்களுக்கு மேல் பாக்கி வைத்திருப்பவர்கள் யாரும் இல்லை. வசூல் நன்றாக உள்ளது!',chips:chipSet('mend','coll','cmp'),good:true};
+  const tot=r2(list.reduce((a,x)=>a+x.bal,0)),x=list[0];
+  let tx=`**${list.length} வாடிக்கையாளர்கள்** 15 நாட்களுக்கு மேல் பாக்கி வைத்துள்ளனர் — மொத்தம் **${M(tot)}**. `;
+  tx+=`முதலில் **${x.c.name}** (${M(x.bal)}${x.age!=null?', '+x.age+' நாட்கள்':', பழைய பாக்கி'}) அவர்களிடம் கேளுங்கள். பழைய பாக்கி முதலில் வரும்படி வரிசைப்படுத்தியுள்ளேன்; WhatsApp / அழை பொத்தான்களை பயன்படுத்துங்கள்.`;
+  return {text:tx,blocks:[tiles([tile('பழைய பாக்கி',tot,'c3'),tile('மொத்த பாக்கி',r2(all.reduce((a,y)=>a+y.bal,0)),'c1')]),dueCard(list,'முதலில் வசூல் செய்ய வேண்டியவர்கள்',t)],chips:chipSet('mend','coll','idle')};
+}
+function rCompare(){
+  const t=today(),T=pd(t),y=T.getFullYear(),m=T.getMonth(),d=T.getDate();
+  const f1=iso(new Date(y,m,1)),f0=iso(new Date(y,m-1,1)),e0=new Date(y,m,0),t0=iso(new Date(y,m-1,Math.min(d,e0.getDate())));
+  const a=statsFor(f1,t),b=statsFor(f0,t0),ch=pct(a.sales,b.sales),cc=pct(a.coll,b.coll);
+  let tx=`**${TM[m]}** மாதத்தில் இதுவரை **${M(a.sales)}** விற்பனை, **${M(a.coll)}** வசூல். கடந்த மாதம் இதே ${d} நாட்கள் வரை விற்பனை ${M(b.sales)}, வசூல் ${M(b.coll)} இருந்தது. `;
+  if(ch==null)tx+='கடந்த மாதம் விற்பனை பதிவு இல்லாததால் சதவீதம் காட்ட முடியவில்லை.';
+  else tx+=`விற்பனை கடந்த மாதத்தை விட **${Math.abs(ch)}% ${ch>=0?'அதிகம்':'குறைவு'}**`+(cc==null?'.':`; வசூல் **${Math.abs(cc)}% ${cc>=0?'அதிகம்':'குறைவு'}**.`);
+  return {text:tx,blocks:[tiles([tile('இந்த மாதம் விற்பனை',a.sales,'c1'),tile('கடந்த மாதம் (இதே நாட்கள்)',b.sales,'c4'),tile('இந்த மாதம் வசூல்',a.coll,'c2')]),barsCard(monthSeries(4),'கடந்த 4 மாதங்கள் - விற்பனை vs வசூல்')],chips:chipSet('full','idle','profit'),good:ch!=null&&ch>=0};
+}
+function rIdle(){
+  const t=today(),ms=iso(new Date(pd(t).getFullYear(),pd(t).getMonth(),1)),rows=[];
+  evAll().forEach(({c,ev})=>{
+    const sl=ev.filter(e=>e.o===1&&e.d);if(!sl.length)return;
+    const last=sl[sl.length-1].d,days=dayDiff(last,t);
+    if(last>=ms||days>90)return;
+    const v=sl.filter(e=>dayDiff(e.d,t)<=90).reduce((a,e)=>a+e.dr,0);
+    rows.push({c,last,days,v:r2(v)});
+  });
+  rows.sort((a,b)=>b.v-a.v);
+  if(!rows.length)return {text:'கடந்த 90 நாட்களில் வாங்கிய எல்லா வாடிக்கையாளர்களும் இந்த மாதமும் வாங்கியுள்ளனர். அருமை!',chips:chipSet('cmp','coll','mend'),good:true};
+  const tot=r2(rows.reduce((a,x)=>a+x.v,0));
+  const card=`<div class="nsa-card"><h4>இந்த மாதம் வாங்காதவர்கள் (கடந்த 90 நாள் வாங்கிய தொகையுடன்)</h4><div class="nsa-dues">${rows.map((x,i)=>`<div class="nsa-due" style="--i:${i}"><div class="nsa-dn"><b>${esc(x.c.name)}</b><small>கடைசி ஆர்டர் ${esc(fdate(x.last))}</small></div><span class="nsa-tag ${x.days>45?'t-r':'t-a'}">${x.days} நாட்கள்</span><strong>${esc(M(x.v))}</strong><div class="nsa-acts">${x.c.phone?`<a href="tel:${esc(x.c.phone)}" data-act="tel">அழை</a>`:''}${x.c.id?`<button data-act="cust" data-id="${x.c.id}">கணக்கு</button>`:''}</div></div>`).join('')}</div></div>`;
+  return {text:`**${rows.length} வாடிக்கையாளர்கள்** கடந்த 90 நாட்களில் வாங்கினர், ஆனால் இந்த மாதம் இன்னும் வாங்கவில்லை. அவர்கள் வாங்கிய தொகை **${M(tot)}**. அதிகம் வாங்கிய **${rows[0].c.name}** அவர்களை முதலில் அழைத்து புதிய ஆர்டர் கேளுங்கள்.`,blocks:[card],chips:chipSet('over','cmp','top')};
+}
+function rPickCust(){
+  const t=today(),sc={};
+  evAll().forEach(({c,ev})=>ev.forEach(e=>{if(e.o===1&&e.d&&dayDiff(e.d,t)<=90)sc[c.name]=(sc[c.name]||0)+e.dr}));
+  dueList(t).forEach(x=>{sc[x.c.name]=(sc[x.c.name]||0)+x.bal*2});
+  const names=allCust().map(c=>c.name).filter(Boolean).sort((a,b)=>(sc[b]||0)-(sc[a]||0)).slice(0,18);
+  if(!names.length)return {text:'இன்னும் வாடிக்கையாளர்கள் பதிவு செய்யப்படவில்லை.',chips:chipSet('today','full')};
+  return {text:'யாருடைய கணக்கு வேண்டும்? கீழே தேர்வு செய்யுங்கள் (அதிகம் வாங்கியவர்கள் / பாக்கி உள்ளவர்கள் முதலில்).',chips:names.map(n=>chip(n,n)).join(''),pick:true};
+}
+function rHelp(){return {text:'நான் இவற்றை செய்வேன்: இன்று / நேற்று / இந்த மாத விற்பனை, **மாத இறுதி யார் பாக்கி தரணும்**, முழு விற்பனை பகுப்பாய்வு (சிறந்த நாள், சிறந்த வாடிக்கையாளர், வசூல் விகிதம், லாப மதிப்பீடு), சப்ளையர் பாக்கி, செலவுகள். வாடிக்கையாளர் கணக்கு என்பதை தட்டினால் அவர் கணக்கை சொல்வேன். கீழே உள்ள கேள்விகளை தட்டுங்கள்.',chips:chipSet(...ALLQ)}}
+function rThanks(){return {text:'எப்போதும் உதவ தயாராக இருக்கிறேன். வேறு ஏதாவது தெரிந்து கொள்ள வேண்டுமா?',chips:chipSet('mend','full','today'),good:true}}
+function rGreet(){const r=rWelcome();return r}
+function rUnknown(){return {text:'மன்னிக்கவும், இதை சரியாக புரிந்து கொள்ள முடியவில்லை. கீழே உள்ள தலைப்புகளில் ஒன்றை தேர்வு செய்யுங்கள், அல்லது வாடிக்கையாளர் பெயர் / "பாக்கி" / "விற்பனை" / "பகுப்பாய்வு" என்று கேளுங்கள்.',chips:chipSet(...ALLQ)}}
+
+function understand(q){
+  const n=K(q),has=(...w)=>w.some(x=>n.includes(x));
+  if(!n)return rUnknown();
+  if(has('overdue','நீண்ட நாள்'))return rOverdue();
+  if(has('வாங்காத','inactive'))return rIdle();
+  if(has('ஒப்பீடு','compare'))return rCompare();
+  if(has('வாடிக்கையாளர் கணக்கு','customer account'))return rPickCust();
+  if(has('அடுத்த மாத','next month','carry','forward','சேருமா','சேரும்','add aguma','sera'))return rCarry();
+  const cs=allCust().filter(c=>c.name&&n.includes(K(c.name))).sort((a,b)=>b.name.length-a.name.length);
+  if(cs.length)return rCustomer(cs[0]);
+  if(has('சப்ளையர்','supplier','கொடுக்க வேண்டிய','கொடுக்கணும்','purchase','கொள்முதல்'))return rSupplier();
+  if(has('பகுப்பாய்வு','analysis','analyse','analyze','analyst','report','ரிப்போர்ட்','அறிக்கை','full','முழு','summary','சுருக்கம்','insight'))return rFull(q);
+  if(has('மாத இறுதி','month end','month-end','monthend','யார் பாக்கி','பாக்கி','baaki','baki','pending','தரணும்','தர வேண்டிய','தரனும்','tharanum','owe','due','நிலுவை','remind','நினைவூட்டு','balance'))return rMonthEnd(q);
+  if(has('சிறந்த','top','அதிக','best','டாப்','customers','வாடிக்கையாளர்'))return rTop(q);
+  if(has('லாபம்','profit','நஷ்டம்','loss','nashtam'))return rProfit(q);
+  if(has('செலவு','expense'))return rExpense(q);
+  if(has('வசூல்','collection','received','பெற்ற','vasool'))return rCollection(q);
+  if(has('விற்பனை','sales','sale','வியாபாரம்','vyabaram','today','இன்று','நேற்று','yesterday','மாதம்','month','வாரம்','week','ஆண்டு','year')||MEN.some(m=>n.includes(m)))return rSales(q);
+  if(has('நன்றி','thanks','thank','super','சூப்பர்'))return rThanks();
+  if(has('உதவி','help','என்ன செய்வ','what can'))return rHelp();
+  if(has('வணக்கம்','hi','hello','hey','hai','நலமா'))return rGreet();
+  return rUnknown();
+}
+
+/* ---------------- chat UI ---------------- */
+let root,chat,statusEl,chipsEl,booted=false,queue=Promise.resolve(),typingNow=false;
+const SVG={
+  bot:'<svg viewBox="0 0 32 32" fill="none"><rect x="5" y="9" width="22" height="16" rx="7" fill="currentColor" opacity=".18"/><rect x="5" y="9" width="22" height="16" rx="7" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17" r="2.2" fill="currentColor"/><circle cx="20" cy="17" r="2.2" fill="currentColor"/><path d="M16 9V5M13 5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.5 21.5c1 .9 2.1 1.3 3.5 1.3s2.5-.4 3.5-1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  tick:'<svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6.5 5 10.5 12 2"/><path class="t2" d="M8 9.5l1 1L18 2"/></svg>',
+  clear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
+};
+function build(){
+  const pg=$('page-pa');if(!pg||pg.dataset.built)return;pg.dataset.built='1';
+  pg.innerHTML=`<div class="nsa" data-noi18n>
+  <div class="nsa-head"><div class="nsa-av">${SVG.bot}<i class="nsa-on"></i></div><div class="nsa-ht"><h2>Noor PA</h2><p id="nsaStatus"><span class="dot"></span>ஆன்லைன் · உங்கள் வியாபார உதவியாளர்</p></div><button class="nsa-ic" id="nsaClear" title="புதிய அரட்டை" aria-label="புதிய அரட்டை">${SVG.clear}</button></div>
+  <div class="nsa-box"><div class="nsa-chat" id="nsaChat" aria-live="polite"></div>
+  <div class="nsa-chips" id="nsaChips"></div>
+</div></div>`;
+  root=pg;chat=$('nsaChat');statusEl=$('nsaStatus');chipsEl=$('nsaChips');
+  $('nsaClear').onclick=()=>{chat.innerHTML='';chipsEl.innerHTML='';queue=Promise.resolve();welcome()};
+  chat.addEventListener('click',onAct);chipsEl.addEventListener('click',onAct);
+}
+function onAct(e){
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='ask'){ask(b.dataset.q,b.textContent.trim())}
+  else if(a==='wa'){
+    const n=b.dataset.n,c=db.customers.find(x=>K(x.name)===K(n));
+    const ph=c&&String(c.phone||'').replace(/\D/g,'');
+    if(!ph){toast(n+' — தொலைபேசி எண் இல்லை. வாடிக்கையாளர் பக்கத்தில் சேர்க்கவும்');return}
+    const msg=`Hello ${n}, your pending balance with Noor Safra Flowers is ${M(+b.dataset.a)}. Kindly pay at your earliest convenience. Thank you!`;
+    window.open('https://wa.me/'+(ph.length===10?'91'+ph:ph)+'?text='+encodeURIComponent(msg),'_blank');
+  }
+  else if(a==='bill'){showPage('billing');setTimeout(()=>{try{openBilling(+b.dataset.id)}catch(e){}},50)}
+  else if(a==='cust'){showPage('customers');setTimeout(()=>{try{viewCustomer(+b.dataset.id)}catch(e){}},50)}
+}
+const nowT=()=>{const d=new Date();let h=d.getHours(),m=pad(d.getMinutes()),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m+' '+ap};
+function scrollDown(smooth){chat.scrollTo({top:chat.scrollHeight,behavior:smooth&&!reduced?'smooth':'auto'})}
+function addUser(text){
+  const d=document.createElement('div');d.className='nsa-msg me';
+  d.innerHTML=`<div class="nsa-bubble me"><span></span><div class="nsa-meta"><em>${nowT()}</em><i class="nsa-tk">${SVG.tick}</i></div></div>`;
+  d.querySelector('span').textContent=text;chat.appendChild(d);scrollDown(true);return d;
+}
+function setStatus(typing){
+  statusEl.classList.toggle('typing',typing);
+  statusEl.innerHTML=typing?'<span class="dot"></span>தட்டச்சு செய்கிறது<span class="ell"><b>.</b><b>.</b><b>.</b></span>':'<span class="dot"></span>ஆன்லைன் · உங்கள் வியாபார உதவியாளர்';
+}
+function typingBubble(){
+  const d=document.createElement('div');d.className='nsa-msg bot';
+  d.innerHTML=`<div class="nsa-mav">${SVG.bot}</div><div class="nsa-bubble bot nsa-typing"><i></i><i></i><i></i></div>`;
+  chat.appendChild(d);scrollDown(true);return d;
+}
+function segs(s){
+  if(window.Intl&&Intl.Segmenter){try{return Array.from(new Intl.Segmenter('ta',{granularity:'grapheme'}).segment(s),x=>x.segment)}catch(e){}}
+  const o=[];for(const ch of Array.from(s)){if(o.length&&/[\u0BBE-\u0BCD\u0BD7\u200D]/.test(ch)||(o.length&&o[o.length-1].slice(-1)==='்'&&false))o[o.length-1]+=ch;else o.push(ch)}return o;
+}
+let skip=false;
+async function typeText(el,text,onTick){
+  /* **bold** markup supported; punctuation pauses, tiny random hesitations: feels like a person typing */
+  const parts=text.split('**'),total=Array.from(text.replace(/\*\*/g,'')).length;
+  const speed=Math.min(1,6200/Math.max(1,total*26));
+  const caret=document.createElement('i');caret.className='nsa-caret';el.appendChild(caret);
+  skip=false;let count=0;
+  for(let pi=0;pi<parts.length;pi++){
+    let host=el;
+    if(pi%2===1){host=document.createElement('b');el.insertBefore(host,caret)}
+    const tn=document.createTextNode('');host.insertBefore(tn,host===el?caret:null);
+    for(const g of segs(parts[pi])){
+      if(g==='\n'){const br=document.createElement('br');host===el?el.insertBefore(br,caret):host.appendChild(br)}
+      else tn.nodeValue+=g;
+      count++;
+      if(skip||reduced)continue;
+      let d=(14+Math.random()*20)*speed;
+      if(/[,;]/.test(g))d+=120*speed;else if(/[.?!।:]/.test(g))d+=260*speed;else if(g==='\n')d+=320*speed;else if(g===' '&&Math.random()<.06)d+=140*speed;
+      if(count%37===0&&Math.random()<.5)d+=200*speed;
+      if(count%4===0)onTick&&onTick();
+      await sleep(d);
+    }
+  }
+  caret.remove();
+}
+function burst(host,big){
+  if(reduced)return;
+  const r=host.getBoundingClientRect(),cr=chat.getBoundingClientRect();
+  const lay=document.createElement('div');lay.className='nsa-fx';
+  lay.style.cssText=`left:${r.left-cr.left+chat.scrollLeft}px;top:${r.top-cr.top+chat.scrollTop}px;width:${r.width}px;height:${r.height}px`;
+  const cols=['#e8087a','#ff7a7a','#ffb457','#8b5cd6','#10c28a','#5fb4ff'],N=big?34:16;
+  for(let i=0;i<N;i++){
+    const s=document.createElement('span'),a=Math.random()*Math.PI*2,dist=(big?90:55)+Math.random()*(big?150:80);
+    const fromEdge=Math.random()<.5;
+    s.style.cssText=`left:${fromEdge?Math.random()*100:96}%;top:${fromEdge?100:Math.random()*100}%;--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist-(big?60:20)}px;--r:${Math.random()*540-270}deg;--c:${cols[i%cols.length]};--s:${(5+Math.random()*(big?9:6)).toFixed(1)}px;animation-delay:${(Math.random()*120)|0}ms`;
+    s.className=(i%3===0?'st':i%3===1?'ci':'sq');lay.appendChild(s);
+  }
+  chat.appendChild(lay);setTimeout(()=>lay.remove(),1500);
+}
+function animate(el){
+  el.querySelectorAll('.nsa-n').forEach(n=>{
+    const v=+n.dataset.v||0,f=n.dataset.f,t0=performance.now(),D=reduced?1:1100;
+    const fmt=x=>f==='p'?Math.round(x)+'%':f==='c'?String(Math.round(x)):M(x);
+    const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);n.textContent=fmt(v*e);if(k<1)requestAnimationFrame(step);else n.textContent=fmt(v)};
+    requestAnimationFrame(step);
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');
+    el.querySelectorAll('[data-h]').forEach(i=>i.style.height=Math.max(3,+i.dataset.h)+'%');
+  }));
+}
+async function botReply(r){
+  typingNow=true;
+  chipsEl.classList.remove('on');
+  const len=Array.from(r.text).length;
+  setStatus(true);
+  await sleep(reduced?0:320+Math.random()*260);                 /* reads the message */
+  const tb=typingBubble();
+  await sleep(reduced?0:Math.min(2000,700+len*5)+Math.random()*500); /* "typing..." dots */
+  tb.remove();
+  const m=document.createElement('div');m.className='nsa-msg bot';
+  m.innerHTML=`<div class="nsa-mav">${SVG.bot}</div><div class="nsa-bubble bot"><div class="nsa-txt"></div><div class="nsa-meta"><em>${nowT()}</em></div></div>`;
+  chat.appendChild(m);
+  const bub=m.querySelector('.nsa-bubble'),txt=m.querySelector('.nsa-txt');
+  bub.onclick=()=>{skip=true};
+  await typeText(txt,r.text,()=>scrollDown(false));
+  setStatus(false);
+  bub.classList.add('done');                                         /* finish effect: glow + shimmer + sparkles */
+  burst(bub,!!r.good);
+  if(r.good&&!reduced)setTimeout(()=>burst(chat.lastElementChild,true),260);
+  scrollDown(true);
+  const last=chat.querySelectorAll('.nsa-tk');if(last.length)last[last.length-1].classList.add('seen');
+  const blocks=(r.blocks||[]).filter(Boolean);
+  for(let i=0;i<blocks.length;i++){
+    await sleep(reduced?0:240);
+    const w=document.createElement('div');w.className='nsa-msg bot nsa-blk';
+    w.innerHTML='<div class="nsa-mav ghost"></div><div class="nsa-bw">'+blocks[i]+'</div>';
+    chat.appendChild(w);
+    w.querySelectorAll('.nsa-card').forEach((c,j)=>c.style.setProperty('--d',j*90+'ms'));
+    scrollDown(true);animate(w);
+  }
+  chipsEl.innerHTML=(r.pick?r.chips:'')+chipSet(...ALLQ);chipsEl.classList.add('on');
+  typingNow=false;
+  setTimeout(()=>scrollDown(true),400);
+}
+function ask(q,label){
+  const u=addUser(label||q);
+  queue=queue.then(async()=>{
+    await sleep(reduced?0:280);u.querySelector('.nsa-tk').classList.add('sent');
+    let r;try{r=understand(q)}catch(e){console.error(e);r={text:'மன்னிக்கவும், கணக்கிடும்போது ஒரு பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.',chips:chipSet('mend','full')}}
+    u.querySelector('.nsa-tk').classList.add('seen');
+    await botReply(r);
+  });
+}
+function welcome(){queue=queue.then(()=>botReply(rWelcome()))}
+function enter(){
+  build();
+  if(!booted){booted=true;welcome()}
+  setTimeout(()=>scrollDown(false),350);
+}
+window.NSPA={ask,understand,enter,_s:{statsFor,dueList}};
+
+/* ---------------- nav + page wiring ---------------- */
+(function wire(){
+  const content=document.querySelector('.content'),nav=document.querySelector('.nav');
+  if(!content||!nav||$('page-pa'))return;
+  const sec=document.createElement('section');sec.className='page';sec.id='page-pa';content.appendChild(sec);
+  const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="5"/><circle cx="9.5" cy="14" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14" r="1.2" fill="currentColor"/><path d="M12 8V4.5M10 4.5h4M2.5 13v2M21.5 13v2"/></svg>';
+  const b=document.createElement('button');b.dataset.page='pa';b.dataset.label='Personal Assistant';b.innerHTML='<span class="ico">'+ico+'</span>PA';
+  const first=nav.querySelector('button[data-page="dashboard"]');first.after(b);b.addEventListener('click',()=>window.showPage('pa'));
+  const sp=window.showPage;
+  window.showPage=function(n){const r=sp.apply(this,arguments);if(n==='pa')enter();return r};
+})();
+})();
+
+</script>
+<script id="nsaI18N">
+/* ===== Tamil / English UI switch (bills, invoices, PDFs and WhatsApp texts stay English) ===== */
+(function(){
+'use strict';
+const LS='ns_lang';
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONT=['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
+const MS=MON.map(m=>m.slice(0,3));
+const DW={Mon:'திங்கள்',Tue:'செவ்வாய்',Wed:'புதன்',Thu:'வியாழன்',Fri:'வெள்ளி',Sat:'சனி',Sun:'ஞாயிறு'};
+
+const D={
+/* navigation & titles */
+'Dashboard':'டாஷ்போர்டு','Sales':'விற்பனை','Customers / CRM':'வாடிக்கையாளர்கள்','Customers':'வாடிக்கையாளர்கள்','Billing':'பில்லிங்','Purchase':'கொள்முதல்','Suppliers':'சப்ளையர்கள்','Income':'வரவு','Expenses':'செலவுகள்','Staff & Payroll':'ஊழியர் & சம்பளம்','Staff':'ஊழியர்கள்','Home':'முகப்பு','Collect Payment':'பணம் வசூல்','Money Received':'பெற்ற பணம்','Personal Assistant':'தனி உதவியாளர்','PA':'தனி உதவியாளர்','Search and actions':'தேடல் & செயல்கள்','Management':'நிர்வாகம்','Workspace':'பணியிடம்',
+'Sales Management':'விற்பனை நிர்வாகம்','Purchase Management':'கொள்முதல் நிர்வாகம்','Customer Profile':'வாடிக்கையாளர் விவரம்','Supplier Profile':'சப்ளையர் விவரம்','Customer Details':'வாடிக்கையாளர் விவரங்கள்','Staff Details':'ஊழியர் விவரங்கள்','Purchase Entry':'கொள்முதல் பதிவு','Expense Entry':'செலவு பதிவு','New Sales Entry':'புதிய விற்பனை பதிவு','New sale':'புதிய விற்பனை',
+'Noor Safra Management':'நூர் சஃப்ரா நிர்வாகம்',
+/* dashboard */
+'Here’s what’s happening with your business today.':'இன்று உங்கள் வியாபாரத்தில் என்ன நடக்கிறது என்பது இங்கே.',
+'Today':'இன்று','Yesterday':'நேற்று','This Week':'இந்த வாரம்','This Month':'இந்த மாதம்','Last Month':'கடந்த மாதம்','This Year':'இந்த ஆண்டு','Last Year':'கடந்த ஆண்டு','All Time':'எல்லா நாட்களும்','Custom':'விருப்பம்','This month':'இந்த மாதம்','This Year ':'இந்த ஆண்டு',
+'Today\'s Sales':'இன்றைய விற்பனை','Total Purchases':'மொத்த கொள்முதல்','Customer Pending':'வாடிக்கையாளர் பாக்கி','Total Expenses':'மொத்த செலவுகள்','Total Purchase':'மொத்த கொள்முதல்',
+'Recent Sales':'சமீபத்திய விற்பனை','Pending Payment Alerts':'பாக்கி வசூல் நினைவூட்டல்','Needs Your Attention':'உங்கள் கவனம் தேவை','Top Customers':'முன்னணி வாடிக்கையாளர்கள்','Payment Modes':'பணம் செலுத்தும் முறைகள்','Alerts':'எச்சரிக்கைகள்','Attention':'கவனம்','Press':'அழுத்தவும்','Ctrl K':'Ctrl K','to search anything':'எதையும் தேட','Search or jump to…':'தேடு அல்லது செல்…','Dark / Light mode':'இருள் / ஒளி முறை',
+'Customers to follow up':'பின்தொடர வேண்டிய வாடிக்கையாளர்கள்','Amount yet to collect':'இன்னும் வசூலிக்க வேண்டிய தொகை','Outstanding balance':'நிலுவை பாக்கி','No pending customer payments':'பாக்கி வைத்த வாடிக்கையாளர் இல்லை','No pending customer payments.':'பாக்கி வைத்த வாடிக்கையாளர் இல்லை.','Everything is collected.':'எல்லாம் வசூலாகிவிட்டது.','All payments collected':'எல்லா பணமும் வசூல்','Follow up':'பின்தொடர்','Call':'அழை','WhatsApp':'வாட்ஸ்அப்','No sales recorded':'விற்பனை பதிவு இல்லை','No sales recorded yet.':'இன்னும் விற்பனை பதிவு இல்லை.','No sales in this period yet.':'இந்த காலத்தில் விற்பனை இல்லை.','No sales match your search or filter.':'தேடலுக்கு பொருந்தும் விற்பனை இல்லை.','+ Add your first sale':'+ முதல் விற்பனையை சேர்க்கவும்',
+'Previous balance':'முந்தைய பாக்கி','Previous / opening balance':'முந்தைய / தொடக்க பாக்கி','Opening balance':'தொடக்க பாக்கி','Brought forward':'முன்கொண்டு வந்தது','Opening Balance (₹)':'தொடக்க பாக்கி (₹)',
+/* sales page */
+'Record each customer order and track payments.':'ஒவ்வொரு வாடிக்கையாளர் ஆர்டரையும் பதிந்து பணத்தை கண்காணிக்கவும்.',
+'+ New Sale':'+ புதிய விற்பனை','+ New sale':'+ புதிய விற்பனை','Click any row → its bill opens on the right':'எந்த வரிசையையும் தொடவும் → அதன் பில் வலப்புறம் திறக்கும்','or pick any date below':'அல்லது கீழே ஒரு தேதியைத் தேர்வு செய்யவும்','All bills':'அனைத்து பில்கள்','Clear filters':'வடிகட்டியை அழி','Pick any date':'தேதியைத் தேர்வு செய்','All':'அனைத்தும்',
+'Search customer or flower...':'வாடிக்கையாளர் அல்லது பூ தேடுங்கள்...','Search customer or flower…':'வாடிக்கையாளர் அல்லது பூ தேடுங்கள்…','Search customer...':'வாடிக்கையாளர் தேடுங்கள்...','Search customer…':'வாடிக்கையாளர் தேடுங்கள்…','Search pages, customers, actions…':'பக்கங்கள், வாடிக்கையாளர்கள், செயல்களை தேடுங்கள்…','Search or jump to...':'தேடு அல்லது செல்...',
+'Date':'தேதி','Customer':'வாடிக்கையாளர்','Flower':'பூ','Qty':'அளவு','Rate':'விலை','Amount':'தொகை','Box':'பெட்டி','Luggage':'லக்கேஜ்','Total':'மொத்தம்','Advance / Paid':'முன்பணம் / செலுத்தியது','Pending':'பாக்கி','Paid':'செலுத்தியது','Balance':'மீதம்','Action':'செயல்','Mode':'முறை','Details':'விவரம்','Entry':'பதிவு','Entries':'பதிவுகள்','Orders':'ஆர்டர்கள்','Total Orders':'மொத்த ஆர்டர்கள்','Received':'பெற்றது','Money':'பணம்','Phone':'தொலைபேசி','Other':'மற்றவை','Note':'குறிப்பு','Payment':'பணம்','Payments':'பணம் செலுத்தல்கள்','Remaining':'மீதமுள்ளது','Recent':'சமீபத்தியவை','Summary':'சுருக்கம்','Profile':'சுயவிவரம்','Statement':'கணக்கு அறிக்கை','Old balance':'பழைய பாக்கி',
+'Collect':'வசூல்','Bill':'பில்','Invoice':'இன்வாய்ஸ்','Edit':'திருத்து','Delete':'நீக்கு','Cancel bill':'பில்லை ரத்து செய்','Cancel':'ரத்து','View':'பார்','View all':'அனைத்தையும் பார்','Close':'மூடு','Clear':'அழி','Apply':'செயல்படுத்து','Print':'அச்சிடு','Pay':'செலுத்து','Receive':'பெறு','Go to Billing':'பில்லிங்கிற்கு செல்','Open / Print':'திற / அச்சிடு','Download PDF':'PDF பதிவிறக்கு','Download invoice PDF':'இன்வாய்ஸ் PDF பதிவிறக்கு','Send on WhatsApp':'வாட்ஸ்அப்பில் அனுப்பு','Customer Bill':'வாடிக்கையாளர் பில்','Daily Bill':'தினசரி பில்','Daily bill':'தினசரி பில்','Daily bill & monthly bill (1st to last date)':'தினசரி பில் & மாத பில் (1-ம் தேதி முதல் கடைசி தேதி வரை)','Monthly':'மாதாந்திர','Monthly Bill':'மாத பில்','Monthly bill':'மாத பில்','Monthly Bill (month end)':'மாத பில் (மாத இறுதி)','(month end)':'(மாத இறுதி)','(month':'(மாத','end)':'இறுதி)','Supplier Bill':'சப்ளையர் பில்','Daily':'தினசரி',
+'+ Add advance':'+ முன்பணம் சேர்','+ Advance':'+ முன்பணம்','+ Give advance':'+ முன்பணம் கொடு','Save advance':'முன்பணம் சேமி','Advance':'முன்பணம்','Advance / paid':'முன்பணம் / செலுத்தியது','Advance amount (₹) *':'முன்பணம் தொகை (₹) *','No advance yet. Fill the form above and tap Save advance.':'இன்னும் முன்பணம் இல்லை. மேலே நிரப்பி "முன்பணம் சேமி" தொடவும்.','Used':'பயன்படுத்தியது','Used in sales':'விற்பனையில் பயன்படுத்தியது','Total advance received':'மொத்த முன்பணம் பெற்றது',
+/* forms */
+'Customer *':'வாடிக்கையாளர் *','Customer / Shop':'வாடிக்கையாளர் / கடை','Customer / Shop *':'வாடிக்கையாளர் / கடை *','Customer / Shop Name *':'வாடிக்கையாளர் / கடை பெயர் *','Select customer':'வாடிக்கையாளரைத் தேர்வு செய்','Select a customer':'வாடிக்கையாளரைத் தேர்வு செய்','Select or type customer':'தேர்வு செய் அல்லது தட்டச்சு செய்','Select or type supplier':'சப்ளையரைத் தேர்வு செய் / தட்டச்சு செய்','Mobile number':'மொபைல் எண்','10 digit number':'10 இலக்க எண்','Leave empty if no WhatsApp':'வாட்ஸ்அப் இல்லையெனில் காலியாக விடவும்','WhatsApp Number *':'வாட்ஸ்அப் எண் *','WhatsApp number':'வாட்ஸ்அப் எண்','WhatsApp number *':'வாட்ஸ்அப் எண் *','Location / Address':'இடம் / முகவரி','No. of flowers':'பூக்களின் எண்ணிக்கை','Quantity *':'அளவு *','Rate (₹) *':'விலை (₹) *','Rate per flower (₹) *':'ஒரு பூவின் விலை (₹) *','Qty × Rate':'அளவு × விலை','0 if nothing paid':'எதுவும் செலுத்தவில்லை என்றால் 0','Amount (₹)':'தொகை (₹)','Amount (₹) *':'தொகை (₹) *','Amount paid (₹) *':'செலுத்திய தொகை (₹) *','Amount received (₹)':'பெற்ற தொகை (₹)','Amount received (₹) *':'பெற்ற தொகை (₹) *','Paid now (₹)':'இப்போது செலுத்தியது (₹)','Paid now (₹) *':'இப்போது செலுத்தியது (₹) *','Box amount (₹)':'பெட்டி தொகை (₹)','Luggage amount (₹)':'லக்கேஜ் தொகை (₹)','Box, luggage & payment mode':'பெட்டி, லக்கேஜ் & பணம் செலுத்தும் முறை','Payment mode':'பணம் செலுத்தும் முறை','Payment date *':'பணம் செலுத்திய தேதி *','Payment reference / note':'பணம் குறிப்பு / எண்','Date *':'தேதி *','Flower *':'பூ *','Supplier *':'சப்ளையர் *','Supplier':'சப்ளையர்','Expense name *':'செலவு பெயர் *','e.g. Transport':'உதாரணம்: போக்குவரத்து','Staff name *':'ஊழியர் பெயர் *','Staff *':'ஊழியர் *','Daily wage (₹ per day) *':'தினக் கூலி (₹ / நாள்) *','₹ 0.00':'₹ 0.00','dd/mm/yyyy':'தேதி/மாதம்/ஆண்டு','Fields marked * are required':'* குறித்த புலங்கள் கட்டாயம்','(optional)':'(விருப்பம்)','Cash':'ரொக்கம்','UPI':'UPI','Bank':'வங்கி','Bank Transfer':'வங்கி பரிமாற்றம்','Cash / UPI':'ரொக்கம் / UPI','Lotus':'தாமரை','Date: ':'தேதி: ',
+'Save Customer':'வாடிக்கையாளரை சேமி','Save Expense':'செலவை சேமி','Save Money Received':'பெற்ற பணத்தை சேமி','Save Payment':'பணத்தை சேமி','Save Purchase':'கொள்முதலை சேமி','Save Sale':'விற்பனையை சேமி','Save Staff':'ஊழியரை சேமி','Save payment & Print receipt':'பணத்தை சேமித்து ரசீது அச்சிடு','+ Add Customer':'+ வாடிக்கையாளர் சேர்','+ Add Expense':'+ செலவு சேர்','+ Add Staff':'+ ஊழியர் சேர்','+ Money Received':'+ பெற்ற பணம்','+ New Purchase':'+ புதிய கொள்முதல்','+ New purchase':'+ புதிய கொள்முதல்','+ Pay Salary':'+ சம்பளம் வழங்கு','+ Money given':'+ கொடுத்த பணம்','Money given':'கொடுத்த பணம்','Money Given':'கொடுத்த பணம்','Money given (no flowers)':'கொடுத்த பணம் (பூ இல்லை)','Money only (advance)':'பணம் மட்டும் (முன்பணம்)','You gave money, no flowers':'நீங்கள் பணம் கொடுத்தீர்கள், பூ வரவில்லை','Flowers came, no money given yet':'பூ வந்தது, பணம் இன்னும் கொடுக்கவில்லை','Flowers came, you gave money today':'பூ வந்தது, இன்று பணம் கொடுத்தீர்கள்','Lotus received + paid now':'தாமரை வந்தது + இப்போது பணம் செலுத்தியது','Lotus received, pay later':'தாமரை வந்தது, பிறகு செலுத்த','Flowers received':'பெற்ற பூக்கள்','Flowers value':'பூக்களின் மதிப்பு','Flowers value (₹)':'பூக்களின் மதிப்பு (₹)','Enter quantity and rate, and the money you paid today.':'அளவு, விலை மற்றும் இன்று செலுத்திய பணத்தை உள்ளிடவும்.',
+'Box and luggage are already charged for this customer today (once per day).':'இந்த வாடிக்கையாளருக்கு இன்று பெட்டி, லக்கேஜ் ஏற்கனவே கணக்கிடப்பட்டுள்ளது (நாளுக்கு ஒரு முறை).','Customer balance now':'வாடிக்கையாளர் இப்போதைய கணக்கு','Grand Total':'இறுதி மொத்தம்','Pending after this payment':'இந்த பணத்துக்குப் பின் பாக்கி','Balance after this entry':'இந்த பதிவுக்குப் பின் மீதம்','Balance after this payment':'இந்த பணத்துக்குப் பின் மீதம்','Balance after':'பின் மீதம்','Balance after paid':'செலுத்திய பின் மீதம்','new customer':'புதிய வாடிக்கையாளர்','Today’s total':'இன்றைய மொத்தம்','Day total:':'நாள் மொத்தம்:','Total received':'மொத்தம் பெற்றது','Total billed':'மொத்த பில்','Total paid':'மொத்தம் செலுத்தியது','Total pending':'மொத்த பாக்கி','Total purchase':'மொத்த கொள்முதல்','Total purchased':'மொத்தம் வாங்கியது','Total expense':'மொத்த செலவு','Highest expense':'அதிக செலவு','Expense Summary':'செலவு சுருக்கம்','Expense':'செலவு',
+'Fill full pending':'முழு பாக்கியை நிரப்பு','Full amount':'முழு தொகை','Half':'பாதி','Pending bill':'பாக்கி பில்','Pending bills':'பாக்கி பில்கள்','Pending now':'இப்போதைய பாக்கி','Paying now':'இப்போது செலுத்துவது','Previous balance ':'முந்தைய பாக்கி ','This month\'s bill':'இந்த மாத பில்','Today\'s bill':'இன்றைய பில்','Last Month ':'கடந்த மாதம்','Select a month to view the full bill, 1st to last date':'முழு பில்லைப் பார்க்க ஒரு மாதத்தைத் தேர்வு செய்யவும் (1-ம் தேதி முதல் கடைசி வரை)','Close Month':'மாதத்தை முடி','Any remaining balance carries forward to next month':'மீதமுள்ள பாக்கி அடுத்த மாதத்திற்கு தானாக சேரும்','Closing balance':'இறுதி மீதம்','Invoice shows product details only. No balance amount.':'இன்வாய்ஸில் பொருள் விவரம் மட்டும் இருக்கும். பாக்கி தொகை இருக்காது.','The payment is adjusted against the oldest pending bill first.':'பணம் முதலில் மிகப் பழைய பாக்கி பில்லில் கழிக்கப்படும்.','Pick a customer, collect money and print the bill.':'வாடிக்கையாளரைத் தேர்வு செய்து, பணம் வசூலித்து, பில் அச்சிடவும்.','Pick a customer from the list to see pending bills, collect payment and print the bill.':'பட்டியலில் இருந்து வாடிக்கையாளரைத் தேர்வு செய்து பாக்கி பில்களைப் பார்த்து, பணம் வசூலித்து, பில் அச்சிடவும்.','Select a customer':'வாடிக்கையாளரைத் தேர்வு செய்','No pending bills':'பாக்கி பில் இல்லை','No customers yet':'இன்னும் வாடிக்கையாளர் இல்லை','No customers found':'வாடிக்கையாளர் கிடைக்கவில்லை','Collect payment':'பணம் வசூலி','Payment received':'பணம் பெற்றது','Payments received':'பெற்ற பணங்கள்','Send on WhatsApp ':'வாட்ஸ்அப்பில் அனுப்பு',
+/* customers */
+'Customers / CRM ':'வாடிக்கையாளர்கள்','Know your regular customers, sales history and pending balances.':'உங்கள் வழக்கமான வாடிக்கையாளர்கள், விற்பனை வரலாறு, பாக்கி விவரங்களை அறியுங்கள்.','Customer Details ':'வாடிக்கையாளர் விவரங்கள்','CRM & balances':'CRM & பாக்கிகள்','Customer / Shop ':'வாடிக்கையாளர் / கடை','Total Purchase ':'மொத்த கொள்முதல்','Last payment':'கடைசி பணம்','No payments yet':'இன்னும் பணம் இல்லை','No orders yet':'இன்னும் ஆர்டர் இல்லை','No phone':'தொலைபேசி இல்லை','No address':'முகவரி இல்லை','← All customers':'← எல்லா வாடிக்கையாளர்களும்','← All suppliers':'← எல்லா சப்ளையர்களும்','Who has to pay you':'உங்களுக்கு யார் தர வேண்டும்','Whom you have to pay':'நீங்கள் யாருக்கு தர வேண்டும்','Who has to pay you, who you have to pay, and every payment you received.':'யார் உங்களுக்கு தர வேண்டும், நீங்கள் யாருக்கு தர வேண்டும், பெற்ற ஒவ்வொரு பணமும்.','Collections':'வசூல்கள்','No collections in this period':'இந்த காலத்தில் வசூல் இல்லை','No collections yet':'இன்னும் வசூல் இல்லை','No payments for today. Tap This month or All.':'இன்று பணம் இல்லை. "இந்த மாதம்" அல்லது "அனைத்தும்" தொடவும்.','Today: 0 payments':'இன்று: 0 பணம்','Customer Pending ':'வாடிக்கையாளர் பாக்கி',
+/* purchase / suppliers */
+'Track flower purchases and supplier payments.':'பூ கொள்முதல் மற்றும் சப்ளையர் பணம் செலுத்துதலை கண்காணிக்கவும்.','Supplier summary is created automatically from purchase entries.':'கொள்முதல் பதிவுகளில் இருந்து சப்ளையர் சுருக்கம் தானாக உருவாகும்.','Vendors & stock':'சப்ளையர் & சரக்கு','Purchase Orders':'கொள்முதல் ஆர்டர்கள்','Pay supplier':'சப்ளையருக்கு செலுத்து','Pending / Advance':'பாக்கி / முன்பணம்','Balance to Give':'கொடுக்க வேண்டிய மீதம்','Balance to pay':'செலுத்த வேண்டிய மீதம்','To pay':'செலுத்த வேண்டியது','To pay now':'இப்போது செலுத்த','You have to give':'நீங்கள் கொடுக்க வேண்டியது','Supplier balances':'சப்ளையர் பாக்கிகள்','Supplier balances (red = you have to give · green = advance)':'சப்ளையர் பாக்கிகள் (சிவப்பு = கொடுக்க வேண்டியது · பச்சை = முன்பணம்)','Red = you have to give · Green = advance with supplier':'சிவப்பு = நீங்கள் கொடுக்க வேண்டியது · பச்சை = சப்ளையரிடம் முன்பணம்','All entries':'எல்லா பதிவுகளும்','All suppliers':'எல்லா சப்ளையர்களும்','Tap any entry → its supplier bill opens':'எந்த பதிவையும் தொடவும் → சப்ளையர் பில் திறக்கும்','No suppliers yet':'இன்னும் சப்ளையர் இல்லை','No purchases yet':'இன்னும் கொள்முதல் இல்லை','Purchases':'கொள்முதல்கள்','Flowers received ':'பெற்ற பூக்கள்','Settled':'தீர்க்கப்பட்டது','Daily attendance':'தினசரி வருகை','Attendance sheet':'வருகை பட்டியல்','Present':'வந்தார்','Half day':'அரை நாள்','Absent':'வரவில்லை','Not marked':'குறிக்கப்படவில்லை','Mark all present':'எல்லோரும் வந்தனர் என குறி','Days worked':'வேலை செய்த நாட்கள்','Wages earned':'ஈட்டிய கூலி','Earned':'ஈட்டியது','Salary':'சம்பளம்','Salary Payments':'சம்பள பணம் வழங்கல்','Pay salary':'சம்பளம் வழங்கு','Change wage':'கூலியை மாற்று','± Bonus / Cut':'± போனஸ் / பிடித்தம்','No salary payments':'சம்பள பணம் இல்லை','Payroll':'சம்பள பட்டியல்','Payroll & salary':'சம்பளம் & ஊதியம்','Mark daily attendance, change wages and pay salary.':'தினசரி வருகையை குறி, கூலியை மாற்று, சம்பளம் வழங்கு.','Today: tap Present, Half day or Absent for each staff. Wage = days × daily wage. Use ± for overtime / bonus or a fine / advance cut.':'இன்று: ஒவ்வொரு ஊழியருக்கும் "வந்தார்", "அரை நாள்" அல்லது "வரவில்லை" தொடவும். கூலி = நாட்கள் × தினக் கூலி. ஓவர்டைம் / போனஸ் அல்லது அபராதம் / முன்பண பிடித்தத்துக்கு ± பயன்படுத்தவும்.',
+/* income / expenses */
+'Every payment you received from customers.':'வாடிக்கையாளர்களிடம் இருந்து பெற்ற ஒவ்வொரு பணமும்.','Record transport, rent, packaging and other business costs.':'போக்குவரத்து, வாடகை, பேக்கிங் மற்றும் பிற வியாபார செலவுகளை பதியவும்.','Money Received ':'பெற்ற பணம்','No expenses in this period':'இந்த காலத்தில் செலவு இல்லை','No collections in this period ':'இந்த காலத்தில் வசூல் இல்லை','All months':'எல்லா மாதங்களும்','All years':'எல்லா ஆண்டுகளும்','From':'முதல்','To':'வரை','to':'முதல்','Till today, all months':'இன்று வரை, எல்லா மாதங்களும்','till today':'இன்று வரை','Entries ':'பதிவுகள்','No entries yet for this one':'இதற்கு இன்னும் பதிவு இல்லை','No entries':'பதிவு இல்லை',
+/* misc / system */
+'Loading':'ஏற்றுகிறது','Connecting…':'இணைக்கிறது…','Saved':'சேமிக்கப்பட்டது','↶ Undo':'↶ செயல் மாற்று','Backup data':'தரவு காப்பு','Backup now':'இப்போது காப்புப்பிரதி','Download backup':'காப்புப்பிரதி பதிவிறக்கு','Restore backup':'காப்புப்பிரதி மீட்டமை','Print this page':'இந்தப் பக்கத்தை அச்சிடு','Export sales CSV':'விற்பனை CSV ஏற்றுமதி','You haven’t taken a data backup yet.':'நீங்கள் இன்னும் தரவு காப்புப்பிரதி எடுக்கவில்லை.','Logout':'வெளியேறு','Dark mode':'இருள் முறை','Cloud synced · Supabase':'கிளவுட் ஒத்திசைவு · Supabase','Synced':'ஒத்திசைந்தது','Expand menu':'மெனுவை விரி','Edit ':'திருத்து',
+'Good morning, Noor Safra':'காலை வணக்கம், Noor Safra',
+'New':'புதிய','Top':'முதல்','Needs':'தேவை','Your':'உங்கள்','added':'சேர்க்கப்பட்டது','auto':'தானியங்கி','fixed':'நிலையானது','is':'','every':'ஒவ்வொரு','balances':'பாக்கிகள்','attendance':'வருகை','payment':'பணம்','Sale saved':'விற்பனை சேமிக்கப்பட்டது',
+/* months */
+'(month end)':'(மாத இறுதி)',
+/* toasts, alerts */
+'Add a phone number first (Edit)':'முதலில் தொலைபேசி எண்ணை சேர்க்கவும் (திருத்து)','Add a staff member first':'முதலில் ஒரு ஊழியரை சேர்க்கவும்','Advance deleted':'முன்பணம் நீக்கப்பட்டது','Advance saved':'முன்பணம் சேமிக்கப்பட்டது','Allow pop-ups to open the PDF':'PDF திறக்க பாப்-அப்களை அனுமதிக்கவும்','Allow pop-ups to print':'அச்சிட பாப்-அப்களை அனுமதிக்கவும்','Bill cancelled':'பில் ரத்து செய்யப்பட்டது','Bill restored':'பில் மீட்கப்பட்டது','Collection saved':'வசூல் சேமிக்கப்பட்டது','Could not create the invoice PDF':'இன்வாய்ஸ் PDF உருவாக்க முடியவில்லை','Customer added':'வாடிக்கையாளர் சேர்க்கப்பட்டார்','Customer already exists':'இந்த வாடிக்கையாளர் ஏற்கனவே உள்ளார்','Enter WhatsApp number for the new customer':'புதிய வாடிக்கையாளரின் வாட்ஸ்அப் எண்ணை உள்ளிடவும்','Enter a valid WhatsApp number':'சரியான வாட்ஸ்அப் எண்ணை உள்ளிடவும்','Enter a valid amount':'சரியான தொகையை உள்ளிடவும்','Enter quantity and rate':'அளவு மற்றும் விலையை உள்ளிடவும்','Enter quantity and rate per flower':'அளவு மற்றும் ஒரு பூவின் விலையை உள்ளிடவும்','Enter supplier':'சப்ளையரை உள்ளிடவும்','Enter supplier and amount':'சப்ளையர் மற்றும் தொகையை உள்ளிடவும்','Enter the amount':'தொகையை உள்ளிடவும்','Enter the daily wage':'தினக் கூலியை உள்ளிடவும்','Enter the money given':'கொடுத்த பணத்தை உள்ளிடவும்','Entry deleted':'பதிவு நீக்கப்பட்டது','Expense saved':'செலவு சேமிக்கப்பட்டது','From date must be before To date':'தொடக்க தேதி முடிவு தேதிக்கு முன் இருக்க வேண்டும்','Invalid backup file':'தவறான காப்புப்பிரதி கோப்பு','Month is closed — reopen it to cancel':'மாதம் முடிக்கப்பட்டது — ரத்து செய்ய மீண்டும் திறக்கவும்','Month is closed — reopen it to make changes':'மாதம் முடிக்கப்பட்டது — மாற்ற மீண்டும் திறக்கவும்','Paid amount cannot exceed amount':'செலுத்திய தொகை, மொத்தத்தை விட அதிகமாக இருக்கக்கூடாது','Paid amount cannot exceed total':'செலுத்திய தொகை, மொத்தத்தை விட அதிகமாக இருக்கக்கூடாது','Payment deleted':'பணம் நீக்கப்பட்டது','Payment saved':'பணம் சேமிக்கப்பட்டது','Payment updated':'பணம் புதுப்பிக்கப்பட்டது','Preparing PDF…':'PDF தயாராகிறது…','Preparing invoice link...':'இன்வாய்ஸ் இணைப்பு தயாராகிறது...','Purchase saved':'கொள்முதல் சேமிக்கப்பட்டது','Salary payment saved':'சம்பளம் சேமிக்கப்பட்டது','Sale not found':'விற்பனை கிடைக்கவில்லை','Sale saved - invoice ready':'விற்பனை சேமிக்கப்பட்டது - இன்வாய்ஸ் தயார்','Sale saved — daily bill ready':'விற்பனை சேமிக்கப்பட்டது — தினசரி பில் தயார்','Select a customer first':'முதலில் வாடிக்கையாளரைத் தேர்வு செய்யவும்','Select both From and To dates':'தொடக்க, முடிவு இரு தேதிகளையும் தேர்வு செய்யவும்','Staff added':'ஊழியர் சேர்க்கப்பட்டார்','Month closed':'மாதம் முடிக்கப்பட்டது','Month reopened':'மாதம் மீண்டும் திறக்கப்பட்டது','PDF failed - use Print':'PDF தோல்வி - அச்சிடு பயன்படுத்தவும்','PDF downloaded - attach it in WhatsApp':'PDF பதிவிறக்கப்பட்டது - வாட்ஸ்அப்பில் இணைக்கவும்','Amount is greater than pending balance.':'தொகை பாக்கியை விட அதிகமாக உள்ளது.','Enter the payment amount first.':'முதலில் பணத் தொகையை உள்ளிடவும்.','No pending bills for this customer.':'இந்த வாடிக்கையாளருக்கு பாக்கி பில் இல்லை.','Payment Receipt needs a payment amount.':'ரசீதுக்கு பணத் தொகை தேவை.','Payment amount cannot be negative.':'பணத் தொகை மைனஸ் ஆக இருக்கக்கூடாது.','This payment is linked to a bill. Edit the bill in Sales instead.':'இந்த பணம் ஒரு பில்லுடன் இணைக்கப்பட்டது. விற்பனையில் பில்லைத் திருத்தவும்.','Reopen this month? Entries can be edited again.':'இந்த மாதத்தை மீண்டும் திறக்கவா? பதிவுகளை மீண்டும் திருத்த முடியும்.','Open':'திற','Reopen':'மீண்டும் திற','Modes':'முறைகள்','entries':'பதிவுகள்','Add a staff member first. Tap “+ Add Staff”.':'முதலில் ஒரு ஊழியரை சேர்க்கவும். “+ ஊழியர் சேர்” தொடவும்.','No staff added yet. Tap “+ Add Staff”.':'இன்னும் ஊழியர் இல்லை. “+ ஊழியர் சேர்” தொடவும்.'
+};
+/* patterns: [regex, template]; $n groups are translated again when they are known words */
+const P=[
+ [/^(\d+) days?$/,'$1 நாட்கள்'],[/^(\d+) bills?$/,'$1 பில்கள்'],[/^(\d+) entr(?:y|ies)$/,'$1 பதிவுகள்'],[/^(\d+) payments?$/,'$1 பணம்'],[/^(\d+) purchases?$/,'$1 கொள்முதல்'],[/^(\d+) customers?$/,'$1 வாடிக்கையாளர்கள்'],[/^(\d+) suppliers?$/,'$1 சப்ளையர்'],[/^(\d+) flowers$/,'$1 பூக்கள்'],[/^(\d+) expense types?$/,'$1 வகை செலவுகள்'],[/^(\d+) sales?$/,'$1 விற்பனை'],
+ [/^(\d+)% collected$/,'$1% வசூல் ஆனது'],[/^(\d+)% paid$/,'$1% செலுத்தப்பட்டது'],[/^(\d+)% of total$/,'மொத்தத்தில் $1%'],[/^(₹[\d,.]+) · (\d+)% of total$/,'$1 · மொத்தத்தில் $2%'],
+ [/^(\d+) to follow up$/,'$1 பேரிடம் பின்தொடரவும்'],[/^(\d+) customers? to follow up$/,'$1 வாடிக்கையாளரிடம் பின்தொடரவும்'],[/^(\d+) customers? · pending$/,'$1 வாடிக்கையாளர்கள் · பாக்கி'],[/^(\d+) suppliers? · balance to give$/,'$1 சப்ளையர் · கொடுக்க வேண்டியது'],
+ [/^(\d+) customers? pending for over 7 days \((.+)\)\.$/,'7 நாட்களுக்கு மேல் $1 வாடிக்கையாளர்கள் பாக்கி வைத்துள்ளனர் ($2).'],[/^(\d+) pending customers? (?:has|have) no phone number — add it to send reminders\.$/,'பாக்கி வைத்த $1 வாடிக்கையாளர்களுக்கு தொலைபேசி எண் இல்லை — நினைவூட்ட எண்ணை சேர்க்கவும்.'],[/^Highest pending: (.+) owes (₹[\d,.]+)\.$/,'அதிக பாக்கி: $1 — $2 தர வேண்டும்.'],
+ [/^Pending for (\d+) days?$/,'$1 நாட்களாக பாக்கி'],[/^Pending since (.+)$/,'பாக்கி தொடக்கம்: $1'],[/^Pending (₹[\d,.]+)$/,'பாக்கி $1'],[/^Overdue$/,'தாமதம்'],[/^Outstanding$/,'நிலுவை'],[/^today$/,'இன்று'],[/^Previous balance$/,'முந்தைய பாக்கி'],
+ [/^To give (₹[\d,.]+)$/,'கொடுக்க வேண்டியது $1'],[/^To pay (₹[\d,.]+)$/,'செலுத்த வேண்டியது $1'],[/^(₹[\d,.]+) due$/,'$1 பாக்கி'],[/^(₹[\d,.]+) to give$/,'$1 கொடுக்க வேண்டும்'],[/^Advance (₹[\d,.]+)$/,'முன்பணம் $1'],[/^Advance with supplier (₹[\d,.]+)$/,'சப்ளையரிடம் முன்பணம் $1'],
+ [/^Showing (\d+) of (\d+) sales?$/,'$2 விற்பனையில் $1 காட்டப்படுகிறது'],[/^Last payment (.+)$/,'கடைசி பணம்: $1'],[/^Last (\d{2}\/\d{2}\/\d{4})$/,'கடைசி $1'],[/^Oldest bill (\d+) days?$/,'மிகப் பழைய பில் $1 நாட்கள்'],[/^Oldest purchase (\d+) days?$/,'மிகப் பழைய கொள்முதல் $1 நாட்கள்'],[/^incl\. opening (₹[\d,.]+)$/,'தொடக்க பாக்கி உட்பட $1'],
+ [/^Total (₹[\d,.]+)$/,'மொத்தம் $1'],[/^Flowers (₹[\d,.]+)$/,'பூக்கள் மதிப்பு $1'],[/^Money given (₹[\d,.]+)$/,'கொடுத்த பணம் $1'],[/^Rate (₹[\d,.]+)$/,'விலை $1'],[/^Paid at sale: (.+)$/,'விற்பனையின் போது செலுத்தியது: $1'],[/^Paid at purchase: (.+)$/,'கொள்முதலின் போது கொடுத்தது: $1'],[/^Payments: (.+) at sale (.+)$/,'பணம்: $1 விற்பனையின் போது $2'],[/^(₹[\d,.]+) given now (\(.+\))$/,'$1 இப்போது கொடுத்தது $2'],[/^(₹[\d,.]+) not paid yet$/,'$1 இன்னும் கொடுக்கவில்லை'],[/^(₹[\d,.]+) given now (\(.+\)) · (₹[\d,.]+) not paid yet$/,'$1 இப்போது கொடுத்தது $2 · $3 இன்னும் கொடுக்கவில்லை'],[/^(₹[\d,.]+) at sale (\(.+\))$/,'$1 விற்பனையின் போது $2'],
+ [/^Bills \((\d+)\)$/,'பில்கள் ($1)'],[/^Payments \((\d+)\)$/,'பணம் ($1)'],[/^Purchases \((\d+)\)$/,'கொள்முதல் ($1)'],[/^Flowers received \((\d+)\)$/,'பெற்ற பூக்கள் ($1)'],[/^(\d+) entr(?:y|ies) · (₹[\d,.]+)$/,'$1 பதிவுகள் · $2'],[/^(\d+) flowers · Flowers (₹[\d,.]+)$/,'$1 பூக்கள் · மதிப்பு $2'],
+ [/^entered (.+)$/,'பதிவு செய்தது $1'],[/^Good (morning|afternoon|evening|night), (.+)$/,'GREET'],[/^Go to (.+)$/,'செல்: $1'],[/^Customer: (.+)$/,'வாடிக்கையாளர்: $1'],[/^Supplier: (.+)$/,'சப்ளையர்: $1'],[/^Sale · (.+)$/,'விற்பனை · $1'],[/^Purchase · (.+)$/,'கொள்முதல் · $1'],[/^Supplier · (.+)$/,'சப்ளையர் · $1'],
+ [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec), (\d{4})$/,'DATELBL'],
+ [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/,'DMY'],
+ [/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/,'MY'],[/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/,'MY3'],
+ [/^· (.+)$/,'· $1'],[/^(Daily|Monthly) (.+)$/,'$1 $2']
+];
+const MAP={};MON.forEach((m,i)=>{MAP[m]=MONT[i];MAP[m.slice(0,3)]=MONT[i]});
+Object.keys(MAP).forEach(k=>{if(!(k in D))D[k]=MAP[k]});
+D['May']='மே';
+
+const GREET={morning:'காலை வணக்கம்',afternoon:'மதிய வணக்கம்',evening:'மாலை வணக்கம்',night:'இரவு வணக்கம்'};
+function tr1(s){
+  if(D.hasOwnProperty(s))return D[s];
+  for(const [re,t] of P){
+    const m=s.match(re);if(!m)continue;
+    if(t==='GREET')return GREET[m[1]]+', '+m[2];
+    if(t==='DATELBL')return DW[m[1]]+', '+m[2]+' '+MAP[m[3]]+', '+m[4];
+    if(t==='DMY')return m[1]+' '+MAP[m[2]]+' '+m[3];
+    if(t==='MY')return MAP[m[1]]+' '+m[2];
+    if(t==='MY3')return MAP[m[1]]+' '+m[2];
+    return t.replace(/\$(\d)/g,(_,i)=>{const g=m[+i];return g==null?'':tr(g)});
+  }
+  return null;
+}
+function tr(s){
+  if(s==null)return s;
+  const r=tr1(s);if(r!=null)return r;
+  if(s.indexOf(' · ')>0){
+    const parts=s.split(' · ');let any=false;
+    const out=parts.map(p=>{const x=tr1(p);if(x!=null){any=true;return x}return p});
+    if(any)return out.join(' · ');
+  }
+  return s;
+}
+function trFull(str){ /* keeps leading / trailing spaces and new lines */
+  const m=str.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2].replace(/\s+/g,' ');
+  if(!core||!/[A-Za-z]/.test(core))return str;
+  const t=tr(core);return t===core?str:m[1]+t+m[3];
+}
+
+/* ---------- DOM walker ---------- */
+let lang='en';try{lang=localStorage.getItem(LS)==='ta'?'ta':'en'}catch(e){}
+const rec=new WeakMap();           /* text node -> {o,t} */
+const ATTR=['placeholder','title','aria-label','data-label'];
+const SKIP='script,style,svg,textarea,.mb-paper,#printArea,.pb,#sbGate,[data-noi18n],.nsa-bubble,.nsa-card,.nsa-chips,.nsa-input,.nsa-head';
+function skipped(el){return !el||!el.closest||!!el.closest(SKIP)}
+function doText(n){
+  const p=n.parentElement;if(!p||skipped(p))return;
+  const cur=n.nodeValue,r=rec.get(n);
+  if(r&&cur===r.t)return;
+  const t=trFull(cur);
+  if(t!==cur){rec.set(n,{o:cur,t});n.nodeValue=t}else if(r)rec.delete(n);
+}
+function doAttrs(el){
+  if(skipped(el))return;
+  ATTR.forEach(a=>{
+    if(!el.hasAttribute(a))return;
+    const v=el.getAttribute(a),ok='data-i18n-o-'+a,tk='data-i18n-t-'+a;
+    if(el.hasAttribute(tk)&&el.getAttribute(tk)===v)return;
+    const t=trFull(v);
+    if(t!==v){el.setAttribute(ok,v);el.setAttribute(tk,t);el.setAttribute(a,t)}
+    else if(el.hasAttribute(ok)){el.removeAttribute(ok);el.removeAttribute(tk)}
+  });
+}
+function walk(root){
+  if(root.nodeType===3){doText(root);return}
+  if(root.nodeType!==1)return;
+  if(skipped(root))return;
+  doAttrs(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+  let n;while(n=w.nextNode()){if(n.nodeType===3)doText(n);else doAttrs(n)}
+}
+function restore(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){
+    if(n.nodeType===3){const r=rec.get(n);if(r&&n.nodeValue===r.t){n.nodeValue=r.o}rec.delete(n)}
+    else ATTR.forEach(a=>{const ok='data-i18n-o-'+a;if(n.hasAttribute&&n.hasAttribute(ok)){n.setAttribute(a,n.getAttribute(ok));n.removeAttribute(ok);n.removeAttribute('data-i18n-t-'+a)}})
+  }
+}
+let busy=false;
+const mo=new MutationObserver(list=>{
+  if(lang!=='ta'||busy)return;busy=true;
+  try{
+    for(const m of list){
+      if(m.type==='characterData')doText(m.target);
+      else if(m.type==='attributes')doAttrs(m.target);
+      else m.addedNodes.forEach(n=>walk(n));
+    }
+  }finally{busy=false}
+});
+function startObs(){mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR})}
+
+/* native dialogs */
+const _al=window.alert,_cf=window.confirm,_pr=window.prompt;
+const dlg=s=>lang==='ta'?String(s).split('\n').map(l=>{
+  let m;
+  if((m=l.match(/^Cancel this bill(?: \((.*)\))?\?$/)))return 'இந்த பில்லை ரத்து செய்யவா'+(m[1]?' ('+m[1]+')':'')+'?';
+  if((m=l.match(/^Amount: (.+)$/)))return 'தொகை: '+m[1];
+  if(l==='It will be removed from the customer balance and bills. You can restore it from "Cancelled bills".')return 'இது வாடிக்கையாளர் கணக்கு மற்றும் பில்களில் இருந்து நீக்கப்படும். "ரத்து செய்த பில்கள்" பகுதியில் இருந்து மீட்கலாம்.';
+  if((m=l.match(/^Amount is more than the pending balance \((.+)\)$/)))return 'தொகை பாக்கியை ('+m[1]+') விட அதிகமாக உள்ளது';
+  if((m=l.match(/^The same payment of (.+) was saved just now\. Save it again\?$/)))return 'இதே '+m[1]+' பணம் இப்போது தான் சேமிக்கப்பட்டது. மீண்டும் சேமிக்கவா?';
+  if((m=l.match(/^Pending for (.+): (₹[\d,.]+)$/)))return m[1]+' — பாக்கி: '+m[2];
+  if(l==='Enter amount received:')return 'பெற்ற தொகையை உள்ளிடவும்:';
+  return trFull(l);
+}).join('\n'):s;
+window.alert=m=>_al.call(window,dlg(m));
+window.confirm=m=>_cf.call(window,dlg(m));
+window.prompt=(m,d)=>_pr.call(window,dlg(m),d);
+
+/* ---------- language button ---------- */
+function setLang(l,silent){
+  lang=l==='ta'?'ta':'en';
+  try{localStorage.setItem(LS,lang)}catch(e){}
+  document.documentElement.lang=lang==='ta'?'ta':'en';
+  document.body.classList.toggle('ta',lang==='ta');
+  const b=document.getElementById('langBtn');if(b){b.dataset.l=lang;b.setAttribute('aria-pressed',lang==='ta');const m=b.querySelector('.m');if(m)m.textContent=lang==='ta'?'EN':'த'}
+  busy=true;try{if(lang==='ta')walk(document.body);else restore()}finally{busy=false}
+  /* page title re-sync */
+  const a=document.querySelector('.nav button.active'),pt=document.getElementById('pageTitle');
+  if(a&&pt&&a.dataset.label&&!/Profile/.test(pt.textContent)){busy=true;pt.textContent=trFull(a.dataset.label);busy=false}
+  document.dispatchEvent(new CustomEvent('nslang',{detail:lang}));
+  if(!silent&&typeof toast==='function')toast(lang==='ta'?'தமிழ் மொழி இயக்கப்பட்டது — பில்கள் ஆங்கிலத்தில் இருக்கும்':'English enabled');
+}
+function mkBtn(){
+  const top=document.querySelector('.top-right');if(!top||document.getElementById('langBtn'))return;
+  const b=document.createElement('button');b.id='langBtn';b.type='button';b.className='lang-pill';b.setAttribute('data-noi18n','');b.setAttribute('aria-label','Language / மொழி');b.title='Language / மொழி';
+  b.innerHTML='<i></i><span class="l-en">EN</span><span class="l-ta">தமிழ்</span><b class="m"></b>';
+  b.onclick=()=>setLang(lang==='ta'?'en':'ta');
+  const ref=document.getElementById('todayLabel');top.insertBefore(b,ref||top.firstChild);
+}
+window.NSI18N={tr:trFull,setLang,get lang(){return lang},MONT,DW};
+mkBtn();startObs();
+document.body.classList.toggle('ta',lang==='ta');
+if(lang==='ta'){setLang('ta',true)}
+else{const b=document.getElementById('langBtn');if(b){b.dataset.l='en';const m=b.querySelector('.m');if(m)m.textContent='த'}}
+})();
+
 </script>
 </body></html>
