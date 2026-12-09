@@ -3181,7 +3181,7 @@ f.onsubmit=function(e){
 f.addEventListener('reset',()=>setTimeout(()=>choose(1),0));
 /* 5. list: card view on mobile */
 const L7=['Date','Supplier','Details','Flowers value','Money given','Balance after',''];
-function label(){const tb=$('purchaseRows');tb.closest('table').classList.add('sx-ptbl');tb.querySelectorAll('tr.crm-row').forEach(tr=>[...tr.children].forEach((td,i)=>{td.dataset.l=L7[i]||''}))}
+function label(){const tb=$('purchaseRows');tb.closest('table').classList.add('sx-ptbl');tb.querySelectorAll('tr.crm-row').forEach(tr=>[...tr.children].forEach((td,i)=>{td.dataset.l=L7[i]||'';td.setAttribute('data-label',L7[i]||'')}))}
 const rp=window.renderPurchases;window.renderPurchases=function(){rp.apply(this,arguments);try{label()}catch(e){console.error(e)}};
 label();paint();
 })();
@@ -4965,6 +4965,12 @@ const D={
 };
 /* patterns: [regex, template]; $n groups are translated again when they are known words */
 const P=[
+ [/^no flowers (\(.+\))$/,'பூ இல்லை $1'],[/^payment to supplier (\(.+\))$/,'சப்ளையருக்கு பணம் $1'],
+ [/^(₹[\d,.]+) adjusted from advance$/,'$1 முன்பணத்திலிருந்து சரிசெய்யப்பட்டது'],[/^(₹[\d,.]+) paid later (\(.+\))$/,'$1 பின்னர் கொடுத்தது $2'],
+ [/^No money given - added to balance$/,'பணம் கொடுக்கவில்லை - மீதத்தில் சேர்க்கப்பட்டது'],[/^Paid in full (\(.+\))$/,'முழுவதும் கொடுத்தது $1'],
+ [/^(₹[\d,.]+) adjusted in purchases$/,'$1 கொள்முதலில் சரிசெய்யப்பட்டது'],[/^(₹[\d,.]+) still with supplier$/,'$1 இன்னும் சப்ளையரிடம் உள்ளது'],
+ [/^Not adjusted yet - stays as advance$/,'இன்னும் சரிசெய்யவில்லை - முன்பணமாக இருக்கும்'],[/^Paid against old balance$/,'பழைய மீதத்திற்கு கொடுத்தது'],
+ [/^\(([A-Za-z ]+)\)$/,'($1)'],
  [/^(\d+) days?$/,'$1 நாட்கள்'],[/^(\d+) bills?$/,'$1 பில்கள்'],[/^(\d+) entr(?:y|ies)$/,'$1 பதிவுகள்'],[/^(\d+) payments?$/,'$1 பணம்'],[/^(\d+) purchases?$/,'$1 கொள்முதல்'],[/^(\d+) customers?$/,'$1 வாடிக்கையாளர்கள்'],[/^(\d+) suppliers?$/,'$1 சப்ளையர்'],[/^(\d+) flowers$/,'$1 பூக்கள்'],[/^(\d+) expense types?$/,'$1 வகை செலவுகள்'],[/^(\d+) sales?$/,'$1 விற்பனை'],
  [/^(\d+)% collected$/,'$1% வசூல் ஆனது'],[/^(\d+)% paid$/,'$1% செலுத்தப்பட்டது'],[/^(\d+)% of total$/,'மொத்தத்தில் $1%'],[/^(₹[\d,.]+) · (\d+)% of total$/,'$1 · மொத்தத்தில் $2%'],
  [/^(\d+) to follow up$/,'$1 பேரிடம் பின்தொடரவும்'],[/^(\d+) customers? to follow up$/,'$1 வாடிக்கையாளரிடம் பின்தொடரவும்'],[/^(\d+) customers? · pending$/,'$1 வாடிக்கையாளர்கள் · பாக்கி'],[/^(\d+) suppliers? · balance to give$/,'$1 சப்ளையர் · கொடுக்க வேண்டியது'],
@@ -5161,6 +5167,53 @@ body.dark #page-sales .sl-left table.sx-tbl th{color:#a3a6b8}
 #page-sales .sl-left table.sx-tbl tr.sx-row td.sx-act::before{display:none}
 #page-sales .sl-left table.sx-tbl tr.sx-det{margin:0;border:1px solid var(--xl);border-top:0}
 #page-sales .sl-left table.sx-tbl tr.sx-det td{padding:8px!important}
+}
+</style>
+<style id="pl-excel-list">
+/* purchase list = Excel-style grid (same as Sales: header row, thin gridlines, flat rows) */
+#page-purchase .pl-left table.sx-ptbl{--xl:#c3c9d1;--xh:#eceff3}
+body.dark #page-purchase .pl-left table.sx-ptbl{--xl:#3b3e4a;--xh:#2b2d38}
+@media(min-width:701px){
+#page-purchase .pl-left table.sx-ptbl{--pc:98px minmax(0,1fr) minmax(0,1.5fr) 96px 96px 120px 92px;border:1px solid var(--xl);border-bottom:0;border-radius:0;background:var(--panel,#fff)}
+#page-purchase .pl-left table.sx-ptbl thead tr,#page-purchase .pl-left table.sx-ptbl tr.crm-row{grid-template-columns:var(--pc);grid-template-areas:none;column-gap:0;row-gap:0;align-items:stretch}
+#page-purchase .pl-left table.sx-ptbl :is(th,td){grid-area:auto!important}
+#page-purchase .pl-left table.sx-ptbl th:nth-child(3){display:block}
+#page-purchase .pl-left table.sx-ptbl thead tr{padding:0;background:var(--xh);border-bottom:1px solid var(--xl)}
+#page-purchase .pl-left table.sx-ptbl th{padding:8px 10px!important;border-right:1px solid var(--xl)!important;color:#5b6572;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;white-space:normal;overflow:hidden}
+body.dark #page-purchase .pl-left table.sx-ptbl th{color:#a3a6b8}
+#page-purchase .pl-left table.sx-ptbl th:last-child{border-right:0!important}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row{padding:0;margin:0;border-radius:0;border-left:0;border-bottom:1px solid var(--xl);background:var(--panel,#fff);box-shadow:none;transform:none;transition:background .12s}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row:hover{transform:none;box-shadow:none;background:var(--bg)}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td{display:block;padding:9px 10px!important;border-right:1px solid var(--xl)!important;font-size:13px;font-variant-numeric:tabular-nums;overflow:hidden;white-space:normal;min-width:0}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(2){white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(3){font-size:12px}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(4),#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(5){text-align:right}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:last-child{border-right:0!important;text-align:right;white-space:nowrap;overflow:visible;padding-left:4px!important;padding-right:6px!important}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row.pl-sel,#page-purchase .pl-left table.sx-ptbl tr.crm-row.pl-sel:hover{transform:none;background:rgba(var(--sl-pk),.10);box-shadow:inset 3px 0 0 rgb(var(--sl-pk))}
+#page-purchase .pl-left table.sx-ptbl tr:not(.crm-row) td.empty{display:block;border-right:0!important}
+}
+@media(min-width:1200px) and (max-width:1499px){
+#page-purchase .pl-left table.sx-ptbl{--pc:74px minmax(0,1fr) minmax(0,1.2fr) 76px 76px 94px 84px}
+#page-purchase .pl-left table.sx-ptbl th{padding:8px 6px!important;font-size:9px}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td{padding:8px 6px!important;font-size:12px}
+}
+/* ---- phone: every purchase entry = small Excel block (label strip on top of each cell) ---- */
+@media(max-width:700px){
+#page-purchase .pl-left table.sx-ptbl{border:0;background:transparent}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:0;margin:10px 0 0;border:1px solid var(--xl);border-bottom:0;background:var(--panel,#fff)}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td{display:block;padding:0 8px 8px!important;border:0!important;border-right:1px solid var(--xl)!important;border-bottom:1px solid var(--xl)!important;text-align:left!important;min-width:0;overflow:hidden;font-size:13px}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td::before{display:block;margin:0 -8px 6px;padding:4px 8px;background:var(--xh);border-bottom:1px solid var(--xl);color:#5b6572;font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+body.dark #page-purchase .pl-left table.sx-ptbl tr.crm-row td::before{color:#a3a6b8}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td::before{content:attr(data-label)}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(1){grid-column:span 2}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(2){grid-column:span 4;border-right:0!important}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(3){grid-column:1/-1;border-right:0!important}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(4),#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(5),#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(6){grid-column:span 2}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(6){border-right:0!important}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(4),#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(5),#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(6){white-space:normal;overflow-wrap:anywhere;font-size:12.5px}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(7){grid-column:1/-1;padding:5px 8px!important;text-align:right!important;border-right:0!important}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row td:nth-child(7)::before{display:none}
+#page-purchase .pl-left table.sx-ptbl tr.crm-row.pl-sel{background:rgba(var(--sl-pk),.08)}
 }
 </style>
 </body></html>
