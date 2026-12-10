@@ -1,4 +1,4 @@
-const CACHE = 'noor-safra-v9';
+const CACHE = 'noor-safra-v10';
 const SHELL = ['./','./manifest.json','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/maskable-192.png','./icons/maskable-512.png'];
 const NET_TIMEOUT = 4000; // slow network la 4s kulla response illana cache use pannum
 
